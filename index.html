@@ -824,6 +824,14 @@ async function load(){
   }));
   items=Object.fromEntries(all);
   $("countServices").textContent=items.services.length;$("countPosts").textContent=items.posts.length;$("countVideos").textContent=items.videos.length;
+  const metricPosts=$("metricPosts"),metricVideos=$("metricVideos");
+  if(metricPosts)metricPosts.textContent=items.posts.length;
+  if(metricVideos)metricVideos.textContent=items.videos.length;
+  const contentTotal=items.services.length+items.posts.length+items.videos.length;
+  const mix=$("dashboardContentMix");
+  if(mix){const parts=[["Serviços",items.services.length],["Publicações",items.posts.length],["Vídeos",items.videos.length]];mix.innerHTML=contentTotal?parts.map(x=>'<div class="mix-row"><span>'+x[0]+'</span><div class="mix-track"><i style="width:'+(x[1]/contentTotal*100)+'%"></i></div><b>'+x[1]+'</b></div>').join(""):'<div class="dashboard-empty">Ainda não há conteúdos no repositório.</div>';}
+  const contentDot=$("systemContentDot"),contentText=$("systemContentText");
+  if(contentDot)contentDot.className="ok";if(contentText)contentText.textContent=contentTotal+" conteúdos encontrados no repositório";
   $("connectionBadge").textContent="Repositório ligado";$("connectionBadge").className="badge";
   render();
   window.apsanDashboardContent=items;
