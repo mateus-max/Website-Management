@@ -662,6 +662,54 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
 .home-screen .dashboard-search-results small{color:#8293a8}
 @media(max-width:600px){.home-screen .dashboard-global-search input{font-size:10px}}
 
+
+/* APSAN — cabeçalho fixo e menu lateral unido */
+:root{--apsan-header-height:76px}
+html{scroll-padding-top:calc(var(--apsan-header-height) + 12px)}
+body{padding-top:var(--apsan-header-height)!important}
+header.top{
+ position:fixed!important;top:0!important;left:0!important;right:0!important;
+ width:100%!important;height:var(--apsan-header-height)!important;min-height:var(--apsan-header-height)!important;
+ z-index:500!important;background:#fff!important;color:#092b56!important;
+ border-bottom:3px solid #d8b45a!important;box-shadow:0 3px 14px rgba(7,29,59,.12)!important;
+}
+header.top .brand h1{color:#092b56!important}
+header.top .brand p{color:#61748e!important}
+header.top .logo{background:#082e63!important;color:#fff!important;border:0!important;box-shadow:inset 0 -4px 0 rgba(255,255,255,.12)}
+header.top .top-icon{background:#f3f6fa!important;color:#092b56!important;border-color:#d7e0ea!important}
+header.top .top-icon.menu-trigger{background:#092b56!important;color:#fff!important;border-color:#092b56!important}
+header.top .btn.soft{background:#edf3f8!important;color:#193b62!important}
+main.wrap.apsan-app{margin-top:0!important}
+@media(min-width:1000px){
+ .side#adminSideMenu{
+  position:fixed!important;top:var(--apsan-header-height)!important;left:0!important;right:auto!important;
+  bottom:0!important;height:calc(100dvh - var(--apsan-header-height))!important;
+  max-height:calc(100dvh - var(--apsan-header-height))!important;z-index:450!important;
+  transform:none!important;border-radius:0!important;overflow-y:auto!important;
+ }
+ main.wrap.apsan-app{margin-top:0!important}
+}
+.drawer-menu-heading{
+ margin:18px 10px 7px;padding-top:13px;border-top:1px solid rgba(255,255,255,.16);
+ color:#91b7df;font-size:10px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase
+}
+.drawer-menu-heading:first-child{margin-top:10px;border-top:0;padding-top:4px}
+.side#adminSideMenu .navbtn{min-height:45px;line-height:1.35}
+.side#adminSideMenu .drawer-brand{display:none!important}
+@media(max-width:999px){
+ :root{--apsan-header-height:68px}
+ body{padding-top:var(--apsan-header-height)!important}
+ header.top{height:var(--apsan-header-height)!important;min-height:var(--apsan-header-height)!important}
+ .side#adminSideMenu{
+  top:var(--apsan-header-height)!important;bottom:0!important;left:auto!important;right:0!important;
+  height:calc(100dvh - var(--apsan-header-height))!important;max-height:calc(100dvh - var(--apsan-header-height))!important;
+  width:min(340px,88vw)!important;border-radius:0!important;z-index:480!important;
+  transform:translateX(105%)!important;
+ }
+ .side#adminSideMenu.open{transform:translateX(0)!important}
+ main.wrap.apsan-app{margin-top:0!important}
+}
+
 </style>
 
 <style id="apsan-editorial-form-refresh">
@@ -758,16 +806,16 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
  </section>
  <div class="menu-backdrop" id="adminMenuBackdrop"></div>
  <aside class="side" id="adminSideMenu" aria-label="Menu de gestão">
-  <div class="drawer-brand"><div class="logo">APSAN</div><div><strong>APSAN, LDA</strong><small>Website Management</small></div><button type="button" id="adminMenuClose" aria-label="Fechar menu">×</button></div>
-  <div class="drawer-caption">MENU PRINCIPAL</div>
-  <button class="navbtn" data-tab="home"><span class="ico">⌂</span> Início</button>
-  <button class="navbtn" data-tab="appointments"><span class="ico">🩺</span> Agendamentos de Consultas</button>
-  <button class="navbtn" data-tab="serviceRequests"><span class="ico">📋</span> Solicitações de Serviços</button>
-  <button class="navbtn" data-tab="services"><span class="ico">▦</span> Serviços</button>
+  <div class="drawer-menu-heading">OPERAÇÕES</div>
+  <button class="navbtn" data-tab="home"><span class="ico">⌂</span> Visão geral</button>
+  <button class="navbtn" data-tab="appointments"><span class="ico">🩺</span> Agendamentos de consultas</button>
+  <button class="navbtn" data-tab="serviceRequests"><span class="ico">📋</span> Solicitações de serviços</button>
+  <button class="navbtn" data-tab="orders"><span class="ico">🛒</span> Encomendas e pedidos</button>
+  <div class="drawer-menu-heading">CATÁLOGO E CONTEÚDOS</div>
+  <button class="navbtn" data-tab="services"><span class="ico">▦</span> Gestão de serviços</button>
   <button class="navbtn" data-tab="products"><span class="ico">▣</span> Produtos e serviços</button>
   <button class="navbtn" data-tab="posts"><span class="ico">▤</span> Publicações</button>
   <button class="navbtn" data-tab="videos"><span class="ico">▶</span> Vídeos YouTube</button>
-  <button class="navbtn" data-tab="orders"><span class="ico">🛒</span> Encomendas / Pedidos</button>
   <div class="drawer-divider"></div>
   <details class="token-box" id="publishSettings"><summary>⚙ Definições de publicação</summary><div class="notice warn" style="margin-top:12px">Para publicar conteúdos no GitHub, configure um token com acesso de escrita. O token fica apenas nesta sessão do navegador. Não partilhe o painel com pessoas não autorizadas.</div><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="Token GitHub"><button class="btn soft" id="saveToken">Guardar</button><button class="btn danger" id="clearToken">Limpar</button></div></details>
   <div class="drawer-footer">APSAN, LDA · Gestão do Website Oficial</div>
