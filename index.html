@@ -651,6 +651,17 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
  .home-screen .mix-row{grid-template-columns:65px minmax(0,1fr) 24px}
 }
 
+
+.home-screen .dashboard-global-search{position:relative;max-width:660px;margin:0 0 18px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #dce7f6;border-radius:12px;background:#fff;box-shadow:0 4px 13px #0a326008}
+.home-screen .dashboard-global-search>span{font-size:23px;color:#6c86a5}
+.home-screen .dashboard-global-search input{border:0!important;outline:0!important;box-shadow:none!important;padding:13px 0!important;background:transparent!important;font-size:11px}
+.home-screen .dashboard-search-results{position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:260px;overflow:auto;padding:6px;border:1px solid #dce7f6;border-radius:12px;background:#fff;box-shadow:0 12px 30px #0a326020}
+.home-screen .dashboard-search-results[hidden]{display:none}
+.home-screen .dashboard-search-results button{width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px;border:0;border-radius:8px;background:#fff;text-align:left;color:#183b67;cursor:pointer}
+.home-screen .dashboard-search-results button:hover{background:#f0f6ff}
+.home-screen .dashboard-search-results small{color:#8293a8}
+@media(max-width:600px){.home-screen .dashboard-global-search input{font-size:10px}}
+
 </style>
 
 <style id="apsan-editorial-form-refresh">
@@ -697,6 +708,7 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
     </div>
     <div class="dashboard-hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-screen"><div class="art-screen-top"></div><div class="art-screen-line wide"></div><div class="art-screen-line"></div><div class="art-screen-grid"><i></i><i></i><i></i></div></div><div class="art-phone"><b>APSAN</b><span>ONLINE</span></div><div class="art-glow"></div></div>
    </section>
+   <div class="dashboard-global-search"><span>⌕</span><input id="dashboardSearch" type="search" placeholder="Pesquisar conteúdos, consultas, solicitações ou encomendas…"><div id="dashboardSearchResults" class="dashboard-search-results" hidden></div></div>
    <div class="dashboard-section-heading"><div><span>VISÃO GERAL</span><h3>Resumo da gestão</h3></div><small id="dashboardUpdated">A actualizar dados…</small></div>
    <div class="dashboard-metrics" id="dashboardMetrics">
     <article class="dashboard-metric blue"><span class="metric-icon">▣</span><div><small>Consultas recebidas</small><strong id="metricAppointments">—</strong><em id="metricAppointmentsNew">A carregar</em></div></article>
