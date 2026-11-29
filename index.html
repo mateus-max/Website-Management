@@ -826,6 +826,10 @@ async function load(){
   $("countServices").textContent=items.services.length;$("countPosts").textContent=items.posts.length;$("countVideos").textContent=items.videos.length;
   $("connectionBadge").textContent="Repositório ligado";$("connectionBadge").className="badge";
   render();
+  window.apsanDashboardContent=items;
+  if(window.apsanDashboardContentUpdated)window.apsanDashboardContentUpdated(items);
+  const ghDot=document.getElementById("systemGithubDot"),ghText=document.getElementById("systemGithubText");
+  if(ghDot)ghDot.className="ok";if(ghText)ghText.textContent="Ligação ao repositório estabelecida";
  }catch(e){$("connectionBadge").textContent="Falha de ligação";notify("Não foi possível carregar os conteúdos: "+e.message,"error");}
 }
 function render(){
@@ -983,6 +987,77 @@ window.apsanFirebase={auth,db,ref,get,set,push,update,remove,onValue};
 <script type="module" src="orders-admin.js?v=5"></script>
 
 <script>
-document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");if(!q)return;e.preventDefault();const target=q.dataset.quick;const nav=document.querySelector('.navbtn[data-tab="'+target+'"]');if(nav)nav.click();setTimeout(()=>{const b=document.getElementById("newBtn");if(b)b.click();},80);});
+document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");if(!q)return;e.preventDefault();const target=q.dataset.quick;const nav=document.querySelector('.navbtn[data-tab="'+target+'"]');if(nav)nav.click();});</script>
+<script>
+(function(){
+ const nodes={appointments:"apsanMedicalAppointments",requests:"apsanServiceRequests",orders:"apsanOrders"};
+ const data={appointments:{},requests:{},orders:{}};
+ const $=id=>document.getElementById(id);
+ const safe=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const rows=o=>Object.entries(o||{}).filter(x=>x[1]&&typeof x[1]==="object").map(x=>Object.assign({id:x[0]},x[1]));
+ function status(id,ok,msg){const dot=$(id+"Dot"),txt=$(id+"Text");if(dot)dot.className=ok?"ok":"warn";if(txt)txt.textContent=msg;}
+ function date(v){return v?new Date(Number(v)).toLocaleString("pt-AO",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Data não disponível";}
+ function render(){
+  const a=rows(data.appointments),r=rows(data.requests),o=rows(data.orders);
+  const put=(id,v)=>{if($(id))$(id).textContent=v};
+  put("metricAppointments",a.length);put("metricRequests",r.length);put("metricOrders",o.length);
+  put("metricAppointmentsNew",a.filter(x=>!x.status||x.status==="new").length+" novos / por analisar");
+  put("metricRequestsNew",r.filter(x=>!x.status||x.status==="new").length+" novos / por analisar");
+  put("metricOrdersNew",o.filter(x=>!x.status||x.status==="pending_payment").length+" pendentes");
+  const all=[];
+  a.forEach(x=>all.push({kind:"Consulta",icon:"▣",title:x.name||"Paciente sem nome",detail:x.specialist||"Pedido de consulta",time:Number(x.createdAt||0),target:"appointments"}));
+  r.forEach(x=>all.push({kind:"Solicitação",icon:"▤",title:x.serviceTitle||x.serviceName||"Serviço solicitado",detail:x.customerName||x.name||"Cliente",time:Number(x.createdAt||0),target:"serviceRequests"}));
+  o.forEach(x=>all.push({kind:"Encomenda",icon:"▱",title:x.productName||"Encomenda",detail:x.buyerName||"Cliente",time:Number(x.createdAt||0),target:"orders"}));
+  all.sort((x,y)=>y.time-x.time);
+  const recent=$("dashboardRecent");
+  if(recent)recent.innerHTML=all.length?all.slice(0,6).map(x=>'<button type="button" class="recent-row" data-overview-target="'+x.target+'"><span class="recent-icon">'+x.icon+'</span><span class="recent-copy"><strong>'+safe(x.title)+'</strong><small>'+safe(x.detail)+' · '+safe(date(x.time))+'</small></span><span class="recent-kind">'+x.kind+'</span></button>').join(""):'<div class="dashboard-empty">Ainda não existem consultas, solicitações ou encomendas registadas.</div>';
+  if(recent)recent.querySelectorAll("[data-overview-target]").forEach(b=>b.onclick=()=>document.querySelector('.navbtn[data-tab="'+b.dataset.overviewTarget+'"]')?.click());
+  const chart=$("dashboardChart");
+  if(chart){
+   const now=Date.now(),start=now-30*86400000,b=Array.from({length:6},(_,i)=>({label:new Date(start+i*5*86400000).toLocaleDateString("pt-AO",{day:"2-digit",month:"2-digit"}),a:0,r:0,o:0}));
+   a.forEach(x=>{const t=Number(x.createdAt||0);if(t>=start&&t<=now)b[Math.min(5,Math.floor((t-start)/432000000))].a++});
+   r.forEach(x=>{const t=Number(x.createdAt||0);if(t>=start&&t<=now)b[Math.min(5,Math.floor((t-start)/432000000))].r++});
+   o.forEach(x=>{const t=Number(x.createdAt||0);if(t>=start&&t<=now)b[Math.min(5,Math.floor((t-start)/432000000))].o++});
+   const max=Math.max(1,...b.flatMap(x=>[x.a,x.r,x.o]));
+   chart.innerHTML=b.map(x=>'<div class="chart-day"><div class="chart-stack"><i class="chart-bar appt" title="Consultas: '+x.a+'" style="height:'+Math.max(2,x.a/max*100)+'%"></i><i class="chart-bar request" title="Solicitações: '+x.r+'" style="height:'+Math.max(2,x.r/max*100)+'%"></i><i class="chart-bar order" title="Encomendas: '+x.o+'" style="height:'+Math.max(2,x.o/max*100)+'%"></i></div><small>'+x.label+'</small></div>').join("");
+  }
+  put("dashboardUpdated","Actualizado às "+new Date().toLocaleTimeString("pt-AO",{hour:"2-digit",minute:"2-digit"}));
+  if($("dashboardSystemState")){$("dashboardSystemState").textContent="Ligado";$("dashboardSystemState").className="system-pill ok";}
+  search();
+ }
+ function contentUpdate(items){
+  const counts={services:(items.services||[]).length,posts:(items.posts||[]).length,videos:(items.videos||[]).length};
+  window.apsanDashboardContent=items;
+  $("metricPosts")&&($("metricPosts").textContent=counts.posts);
+  $("metricVideos")&&($("metricVideos").textContent=counts.videos);
+  const total=counts.services+counts.posts+counts.videos,host=$("dashboardContentMix");
+  if(host)host.innerHTML=total?[["Serviços",counts.services],["Publicações",counts.posts],["Vídeos",counts.videos]].map(x=>'<div class="mix-row"><span>'+x[0]+'</span><div class="mix-track"><i style="width:'+(x[1]/total*100)+'%"></i></div><b>'+x[1]+'</b></div>').join(""):'<div class="dashboard-empty">Ainda não há conteúdos no repositório.</div>';
+  status("systemContent",true,total+" conteúdos encontrados no repositório");
+  search();
+ }
+ function search(){
+  const input=$("dashboardSearch"),host=$("dashboardSearchResults");if(!input||!host)return;
+  const q=input.value.trim().toLowerCase();if(!q){host.hidden=true;host.innerHTML="";return;}
+  const result=[];
+  Object.entries(data).forEach(([kind,obj])=>rows(obj).forEach(x=>{if(JSON.stringify(x).toLowerCase().includes(q))result.push({title:x.name||x.serviceTitle||x.serviceName||x.productName||x.buyerName||"Registo",kind:kind==="appointments"?"Consultas":kind==="requests"?"Solicitações":"Encomendas",target:kind==="requests"?"serviceRequests":kind});}));
+  const items=window.apsanDashboardContent||{};
+  [["services","Serviços"],["posts","Publicações"],["videos","Vídeos YouTube"]].forEach(([key,label])=>(items[key]||[]).forEach(x=>{if(JSON.stringify(x).toLowerCase().includes(q))result.push({title:x.title||label,kind:label,target:key});}));
+  [["appointments","Consultas"],["serviceRequests","Solicitações"],["orders","Encomendas"],["services","Serviços"],["products","Produtos e serviços"],["posts","Publicações"],["videos","Vídeos YouTube"]].forEach(x=>{if(x[1].toLowerCase().includes(q))result.push({title:x[1],kind:"Abrir módulo",target:x[0]});});
+  const unique=result.filter((x,i,a)=>a.findIndex(y=>y.title===x.title&&y.target===x.target)===i).slice(0,8);
+  host.innerHTML=unique.length?unique.map(x=>'<button type="button" data-search-target="'+x.target+'"><strong>'+safe(x.title)+'</strong><small>'+safe(x.kind)+'</small></button>').join(""):'<div class="dashboard-empty">Nenhum resultado encontrado.</div>';
+  host.hidden=false;host.querySelectorAll("[data-search-target]").forEach(b=>b.onclick=()=>{host.hidden=true;input.value="";document.querySelector('.navbtn[data-tab="'+b.dataset.searchTarget+'"]')?.click();});
+ }
+ window.apsanDashboardContentUpdated=contentUpdate;
+ function start(){
+  const fb=window.apsanFirebase;if(!fb)return false;
+  Object.entries(nodes).forEach(([key,path])=>fb.onValue(fb.ref(fb.db,path),snap=>{data[key]=snap.val()||{};status("systemFirebase",true,"Ligação activa · dados actualizados");render();},err=>status("systemFirebase",false,"Sem acesso: "+(err.code||err.message))));
+  status("systemGithub",!!($("connectionBadge")&&$("connectionBadge").textContent.includes("ligado")),$("connectionBadge")?$("connectionBadge").textContent:"A verificar");
+  if($("dashboardSearch"))$("dashboardSearch").addEventListener("input",search);
+  if($("dashboardRefresh"))$("dashboardRefresh").onclick=()=>{render();if(window.apsanDashboardContent)contentUpdate(window.apsanDashboardContent);};
+  if(window.apsanDashboardContent)contentUpdate(window.apsanDashboardContent);
+  return true;
+ }
+ let tries=0;const timer=setInterval(()=>{if(start()||++tries>100)clearInterval(timer);},150);
+})();
 </script>
 </body></html>
