@@ -559,6 +559,98 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
  .home-screen .dashboard-card{padding:15px!important}
 }
 
+
+/* APSAN overview dashboard — data-driven widgets; fixed header/sidebar preserved */
+.home-screen .dashboard-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.home-screen .dashboard-metric{display:flex;align-items:center;gap:11px;min-width:0;min-height:91px;padding:14px 13px;border:1px solid #e0eaf7;border-radius:16px;background:#fff;box-shadow:0 5px 16px #0a32600a}
+.home-screen .metric-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;font-size:20px;font-weight:900}
+.home-screen .dashboard-metric>div{display:grid;gap:3px;min-width:0}
+.home-screen .dashboard-metric small{font-size:10px;color:#72849b;line-height:1.3}
+.home-screen .dashboard-metric strong{font-size:25px;line-height:1.05;color:#0a2d62}
+.home-screen .dashboard-metric em{font-size:9px;font-style:normal;color:#8293a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-screen .dashboard-metric.blue .metric-icon{background:#e6f1ff;color:#0873e5}
+.home-screen .dashboard-metric.green .metric-icon{background:#e5f8ef;color:#0b9d65}
+.home-screen .dashboard-metric.amber .metric-icon{background:#fff3df;color:#dc8510}
+.home-screen .dashboard-metric.purple .metric-icon{background:#f0eaff;color:#7040df}
+.home-screen .dashboard-metric.rose .metric-icon{background:#ffeaf1;color:#d43e72}
+.home-screen .dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:14px;margin-top:14px}
+.home-screen .dashboard-bottom-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr) minmax(240px,.8fr);gap:14px;margin-top:14px;align-items:stretch}
+.home-screen .dashboard-card{min-width:0;padding:18px!important;border:1px solid #dce7f6;border-radius:17px;background:#fff;box-shadow:0 6px 18px #0a32600a}
+.home-screen .dashboard-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.home-screen .dashboard-card-heading>div{min-width:0}
+.home-screen .dashboard-card-heading>div>span{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#8297b2}
+.home-screen .dashboard-card-heading h3{margin:4px 0 0;font-size:17px;color:#092d60}
+.home-screen .dashboard-period{font-size:10px;color:#52708f;background:#edf4ff;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.home-screen .dashboard-chart{height:165px;display:flex;align-items:stretch;gap:8px;border-bottom:1px solid #e5edf7;padding:10px 3px 0}
+.home-screen .chart-day{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.home-screen .chart-stack{height:125px;width:min(24px,75%);display:flex;align-items:flex-end;gap:2px;border-radius:5px 5px 0 0;overflow:hidden;background:#f3f7fc}
+.home-screen .chart-bar{width:33.33%;min-height:2px;border-radius:4px 4px 0 0}
+.home-screen .chart-bar.appt{background:#1879e8}.home-screen .chart-bar.request{background:#18a36d}.home-screen .chart-bar.order{background:#e9a12c}
+.home-screen .chart-day small{font-size:8px;color:#8494a9;white-space:nowrap}
+.home-screen .dashboard-chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.home-screen .dashboard-chart-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:#6f8199}
+.home-screen .dashboard-chart-legend i{width:8px;height:8px;border-radius:3px}
+.home-screen .legend-blue{background:#1879e8}.home-screen .legend-green{background:#18a36d}.home-screen .legend-amber{background:#e9a12c}
+.home-screen .dashboard-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.home-screen .dashboard-actions-grid button{min-width:0;min-height:75px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #e0eaf7;border-radius:12px;background:#f6f9fe;color:#143d70;font-weight:750;cursor:pointer}
+.home-screen .dashboard-actions-grid button:hover{background:#edf5ff;border-color:#b7d1f0}
+.home-screen .dashboard-actions-grid b{font-size:21px;line-height:1;color:#0873df}
+.home-screen .dashboard-actions-grid span{font-size:9px;text-align:center;line-height:1.25}
+.home-screen .dashboard-text-button{border:0;background:#edf4ff;color:#14518e;border-radius:9px;padding:8px 10px;font-size:10px;font-weight:800;cursor:pointer}
+.home-screen .dashboard-recent{display:grid;gap:0}
+.home-screen .recent-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f7}
+.home-screen .recent-row:last-child{border-bottom:0}
+.home-screen .recent-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:#eaf3ff;color:#1267bc;font-size:14px}
+.home-screen .recent-copy{min-width:0;flex:1;display:grid;gap:3px}
+.home-screen .recent-copy strong{font-size:10px;color:#1a3b67;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-screen .recent-copy small{font-size:9px;color:#8392a7}
+.home-screen .recent-kind{font-size:8px;color:#54718f;background:#f0f5fb;border-radius:20px;padding:5px 7px;white-space:nowrap}
+.home-screen .system-pill{font-size:9px;font-weight:850;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.home-screen .system-pill.ok{background:#e4f7ec;color:#16834f}
+.home-screen .system-pill.warn{background:#fff3df;color:#98630b}
+.home-screen .system-pill.checking{background:#edf2f8;color:#63758b}
+.home-screen .system-check-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #edf1f7}
+.home-screen .system-check-row:last-child{border:0}
+.home-screen .system-check-row>i{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#b8c4d3}
+.home-screen .system-check-row>i.ok{background:#16a05e;box-shadow:0 0 0 3px #e2f6eb}
+.home-screen .system-check-row>i.warn{background:#e5a12b;box-shadow:0 0 0 3px #fff3df}
+.home-screen .system-check-row span{display:grid;gap:3px;min-width:0}
+.home-screen .system-check-row strong{font-size:10px;color:#1b3b65}
+.home-screen .system-check-row small{font-size:9px;color:#8292a7}
+.home-screen .mix-row{display:grid;grid-template-columns:75px minmax(0,1fr) 26px;gap:8px;align-items:center;margin:13px 0}
+.home-screen .mix-row span,.home-screen .mix-row b{font-size:9px;color:#61758e}
+.home-screen .mix-track{height:8px;background:#edf2f8;border-radius:20px;overflow:hidden}
+.home-screen .mix-track i{display:block;height:100%;border-radius:20px;background:#1978e7}
+.home-screen .mix-row:nth-child(2) .mix-track i{background:#18a36d}
+.home-screen .mix-row:nth-child(3) .mix-track i{background:#8b63df}
+.home-screen .dashboard-disclaimer{font-size:8px;line-height:1.45;color:#94a1b2;margin:13px 0 0}
+.home-screen .dashboard-loading,.home-screen .dashboard-empty{font-size:10px;color:#8595aa;padding:15px 4px}
+@media(max-width:1250px) and (min-width:1000px){
+ .home-screen .dashboard-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-screen .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(290px,.9fr)}
+ .home-screen .dashboard-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-screen .dashboard-content-card{grid-column:1/-1}
+}
+@media(max-width:999px){
+ .home-screen .dashboard-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-screen .dashboard-main-grid,.home-screen .dashboard-bottom-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .home-screen .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .home-screen .dashboard-metric{min-height:78px;padding:10px 8px;gap:7px}
+ .home-screen .metric-icon{width:32px;height:32px;flex-basis:32px;font-size:16px}
+ .home-screen .dashboard-metric strong{font-size:21px}
+ .home-screen .dashboard-metric small{font-size:9px}
+ .home-screen .dashboard-metric em{font-size:8px}
+ .home-screen .dashboard-card{padding:14px!important}
+ .home-screen .dashboard-card-heading h3{font-size:15px}
+ .home-screen .dashboard-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-screen .dashboard-chart{height:145px}
+ .home-screen .chart-stack{height:105px}
+ .home-screen .recent-kind{display:none}
+ .home-screen .mix-row{grid-template-columns:65px minmax(0,1fr) 24px}
+}
+
 </style>
 
 <style id="apsan-editorial-form-refresh">
@@ -605,28 +697,49 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
     </div>
     <div class="dashboard-hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-screen"><div class="art-screen-top"></div><div class="art-screen-line wide"></div><div class="art-screen-line"></div><div class="art-screen-grid"><i></i><i></i><i></i></div></div><div class="art-phone"><b>APSAN</b><span>ONLINE</span></div><div class="art-glow"></div></div>
    </section>
-   <div class="dashboard-section-heading"><div><span>GESTÃO DIÁRIA</span><h3>Acessos rápidos</h3></div><small>Escolha uma área para começar</small></div>
-   <div class="dashboard-quick-grid">
-    <button class="dashboard-quick" type="button" data-quick="appointments"><span class="quick-symbol blue">▣</span><span><strong>Consultas</strong><small>Agendamentos recebidos</small></span><b>→</b></button>
-    <button class="dashboard-quick" type="button" data-quick="serviceRequests"><span class="quick-symbol green">▤</span><span><strong>Solicitações</strong><small>Pedidos de serviços</small></span><b>→</b></button>
-    <button class="dashboard-quick" type="button" data-quick="services"><span class="quick-symbol amber">◇</span><span><strong>Serviços</strong><small>Gerir catálogo de serviços</small></span><b>→</b></button>
-    <button class="dashboard-quick" type="button" data-quick="posts"><span class="quick-symbol purple">▧</span><span><strong>Publicações</strong><small>Notícias e artigos do website</small></span><b>→</b></button>
+   <div class="dashboard-section-heading"><div><span>VISÃO GERAL</span><h3>Resumo da gestão</h3></div><small id="dashboardUpdated">A actualizar dados…</small></div>
+   <div class="dashboard-metrics" id="dashboardMetrics">
+    <article class="dashboard-metric blue"><span class="metric-icon">▣</span><div><small>Consultas recebidas</small><strong id="metricAppointments">—</strong><em id="metricAppointmentsNew">A carregar</em></div></article>
+    <article class="dashboard-metric green"><span class="metric-icon">▤</span><div><small>Solicitações de serviços</small><strong id="metricRequests">—</strong><em id="metricRequestsNew">A carregar</em></div></article>
+    <article class="dashboard-metric amber"><span class="metric-icon">▱</span><div><small>Encomendas</small><strong id="metricOrders">—</strong><em id="metricOrdersNew">A carregar</em></div></article>
+    <article class="dashboard-metric purple"><span class="metric-icon">▧</span><div><small>Publicações</small><strong id="metricPosts">—</strong><em>Conteúdos no repositório</em></div></article>
+    <article class="dashboard-metric rose"><span class="metric-icon">▶</span><div><small>Vídeos</small><strong id="metricVideos">—</strong><em>Conteúdos no repositório</em></div></article>
    </div>
-   <div class="dashboard-lower-grid">
-    <section class="dashboard-card">
-     <div class="dashboard-section-heading compact"><div><span>ÁREAS DO PAINEL</span><h3>Gestão de conteúdos</h3></div></div>
-     <div class="dashboard-module-list">
-      <button type="button" data-quick="products"><span class="module-icon">▣</span><span><strong>Produtos e serviços</strong><small>Actualizar informações e ofertas</small></span><b>›</b></button>
-      <button type="button" data-quick="videos"><span class="module-icon">▶</span><span><strong>Vídeos YouTube</strong><small>Adicionar e organizar vídeos</small></span><b>›</b></button>
-      <button type="button" data-quick="orders"><span class="module-icon">▱</span><span><strong>Encomendas e pedidos</strong><small>Consultar pedidos recebidos</small></span><b>›</b></button>
+   <div class="dashboard-main-grid">
+    <section class="dashboard-card dashboard-activity-chart">
+     <div class="dashboard-card-heading"><div><span>ACTIVIDADE RECEBIDA</span><h3>Pedidos nos últimos 30 dias</h3></div><span class="dashboard-period">30 dias</span></div>
+     <div id="dashboardChart" class="dashboard-chart"><div class="dashboard-loading">A carregar actividade…</div></div>
+     <div class="dashboard-chart-legend"><span><i class="legend-blue"></i> Consultas</span><span><i class="legend-green"></i> Solicitações</span><span><i class="legend-amber"></i> Encomendas</span></div>
+    </section>
+    <section class="dashboard-card dashboard-actions-card">
+     <div class="dashboard-card-heading"><div><span>ATALHOS</span><h3>Acções rápidas</h3></div></div>
+     <div class="dashboard-actions-grid">
+      <button type="button" data-quick="posts"><b>＋</b><span>Gerir publicações</span></button>
+      <button type="button" data-quick="services"><b>◇</b><span>Gerir serviços</span></button>
+      <button type="button" data-quick="products"><b>▣</b><span>Produtos e serviços</span></button>
+      <button type="button" data-quick="videos"><b>▶</b><span>Gerir vídeos</span></button>
+      <button type="button" data-quick="appointments"><b>▦</b><span>Ver consultas</span></button>
+      <button type="button" data-quick="serviceRequests"><b>▤</b><span>Ver solicitações</span></button>
+      <button type="button" data-quick="orders"><b>▱</b><span>Ver encomendas</span></button>
      </div>
     </section>
-    <aside class="dashboard-card dashboard-status">
-     <div class="status-heading"><span class="status-monitor">⌁</span><div><span>AMBIENTE DE GESTÃO</span><h3>Painel APSAN</h3></div></div>
-     <div class="status-line"><i></i><span><strong>Interface administrativa</strong><small>Pronta para gerir o website</small></span><b>Activo</b></div>
-     <div class="status-line"><i></i><span><strong>Área de conteúdos</strong><small>Serviços, notícias e multimédia</small></span><b>Disponível</b></div>
-     <div class="dashboard-tip"><strong>Nota de segurança</strong><p>As alterações e publicações continuam sujeitas à autorização GitHub configurada nas definições de publicação.</p></div>
-    </aside>
+   </div>
+   <div class="dashboard-bottom-grid">
+    <section class="dashboard-card">
+     <div class="dashboard-card-heading"><div><span>REGISTOS RECENTES</span><h3>Últimas actividades</h3></div><button type="button" class="dashboard-text-button" id="dashboardRefresh">↻ Actualizar</button></div>
+     <div id="dashboardRecent" class="dashboard-recent"><div class="dashboard-loading">A carregar registos…</div></div>
+    </section>
+    <section class="dashboard-card dashboard-system-card">
+     <div class="dashboard-card-heading"><div><span>MONITORIZAÇÃO</span><h3>Estado do sistema</h3></div><span class="system-pill checking" id="dashboardSystemState">A verificar</span></div>
+     <div class="system-check-row"><i id="systemFirebaseDot"></i><span><strong>Firebase Realtime Database</strong><small id="systemFirebaseText">A verificar ligação e permissões</small></span></div>
+     <div class="system-check-row"><i id="systemGithubDot"></i><span><strong>Repositório GitHub</strong><small id="systemGithubText">A aguardar carregamento</small></span></div>
+     <div class="system-check-row"><i id="systemContentDot"></i><span><strong>Conteúdos do website</strong><small id="systemContentText">A aguardar carregamento</small></span></div>
+    </section>
+    <section class="dashboard-card dashboard-content-card">
+     <div class="dashboard-card-heading"><div><span>CATÁLOGO EDITORIAL</span><h3>Distribuição de conteúdos</h3></div></div>
+     <div id="dashboardContentMix" class="dashboard-content-mix"><div class="dashboard-loading">A carregar conteúdos…</div></div>
+     <p class="dashboard-disclaimer">Indicadores calculados a partir dos registos disponíveis, não representam visitas nem capacidade de armazenamento.</p>
+    </section>
    </div>
    <footer class="dashboard-footer">APSAN, LDA <span>·</span> Gestão do Website Oficial</footer>
   </div>
