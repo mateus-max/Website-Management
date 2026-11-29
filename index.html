@@ -385,6 +385,40 @@ main.wrap.apsan-app{box-sizing:border-box;max-width:none}
  .workspace{padding:12px 10px 24px!important}
 }
 
+
+/* FIX DEFINITIVO: impedir que a regra da página inicial fique por baixo do menu desktop */
+@media (min-width:1000px){
+ body:not(.admin-section-open) main.wrap.apsan-app{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  margin:0 0 0 270px!important;
+  width:calc(100% - 270px)!important;
+  max-width:none!important;
+  padding:0!important;
+  left:auto!important;
+  right:auto!important;
+ }
+ body:not(.admin-section-open) main.wrap.apsan-app>.home-screen{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+ }
+ body:not(.admin-section-open) .dashboard-shell{
+  width:100%!important;
+  max-width:1440px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+ }
+ body:not(.admin-section-open) .dashboard-hero{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+ }
+}
+
 </style>
 
 <style id="apsan-editorial-form-refresh">
