@@ -911,7 +911,7 @@ function render(){
 function drawList(arr){
  const host=$("list");if(!arr.length){host.innerHTML='<div class="empty">Ainda não existem conteúdos nesta secção.<br>Seleciona “Novo conteúdo” para começar.</div>';return;}
  host.innerHTML=arr.map((x,i)=>{
- const title=x.title||"Sem título",sub=tab==="videos"?(x.url||"Vídeo YouTube"):tab==="posts"?(x.date||x.category||"Publicação"):(x.category||"Serviço");
+ const title=x.title||"Sem título",sub=tab==="videos"?(x.url||"Vídeo YouTube"):tab==="posts"?(x.date||x.category||"Publicação"):tab==="pages"?(x.slug||x.summary||"Página institucional"):(x.category||"Serviço");
  const thumb=x.image||x.coverImage;
  return '<article class="item"><div class="thumb">'+(thumb?'<img src="'+esc(thumb.startsWith("http")?thumb:RAW+"public/"+thumb)+'">':(tab==="videos"?"▶":tab==="posts"?"▤":"▦"))+'</div><div class="item-main"><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small><span class="badge '+(String(x.published)==="true"?"":"off")+'">'+(String(x.published)==="true"?"Publicado":"Rascunho")+'</span></div><div class="item-actions"><button class="btn soft" data-edit="'+i+'">Editar</button><button class="btn danger" data-del="'+i+'">Eliminar</button></div></article>';
  }).join("");
