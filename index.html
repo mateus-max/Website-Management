@@ -962,8 +962,9 @@ function setupEditorExtras(){
  const area=$("uploadArea");if(!area)return;
  const imageField=tab==="services"?"image":tab==="posts"?"coverImage":null;
  if(imageField){
-  area.innerHTML='<div class="uploadbox"><label class="field" style="margin:0"><strong style="font-size:13px">Imagem de capa / serviço</strong><p class="help-line">Escolhe uma fotografia do telemóvel ou computador. A imagem será enviada para o repositório.</p><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div id="uploadPreview"></div></label></div>';
+  area.innerHTML='<div class="uploadbox"><label class="field" style="margin:0"><strong style="font-size:13px">Imagem de capa / serviço</strong><p class="help-line">Escolhe uma fotografia do telemóvel ou computador. A imagem será enviada para o repositório.</p><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="btn soft" id="chooseMediaAsset" style="margin-top:8px">▧ Seleccionar da Biblioteca de Multimédia</button><div id="uploadPreview"></div><div id="mediaPickerHost"></div></label></div>';
   $("imageFile").onchange=previewSelectedImage;
+  $("chooseMediaAsset").onclick=()=>openMediaPicker("f_"+imageField);
   const existing=$("f_"+imageField).value;
   if(existing)showImagePreview(existing);
  }
@@ -987,6 +988,19 @@ function wrapSelection(el,mark){
 function prefixLine(el,prefix){
  const a=el.selectionStart,lineStart=el.value.lastIndexOf(String.fromCharCode(10),a-1)+1;
  el.setRangeText(prefix,lineStart,lineStart,"end");el.focus();
+}
+async function openMediaPicker(targetId){
+ const host=$("mediaPickerHost");if(!host)return;
+ const fb=window.apsanFirebase;if(!fb){notify("Firebase ainda não está disponível.","error");return;}
+ host.innerHTML='<div class="previewbox"><strong>Carregando biblioteca…</strong></div>';
+ try{
+  const snap=await fb.get(fb.ref(fb.db,"apsanMediaLibrary")),raw=snap&&snap.exists()?snap.val():{};
+  const entries=Object.entries(raw||{}).filter(([id,m])=>m&&m.url&&(/^image\//i.test(m.mimeType||"")||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(m.url)));
+  host.innerHTML='<div class="previewbox" style="margin-top:10px"><div class="panel-head"><strong>Seleccionar imagem da biblioteca</strong><button type="button" class="btn soft" id="closeMediaPicker">Fechar</button></div><input id="mediaPickerSearch" class="search" placeholder="Pesquisar imagens…" style="width:100%;margin:8px 0"><div id="mediaPickerGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px;max-height:300px;overflow:auto"></div></div>';
+  const draw=q=>{const list=entries.filter(([id,m])=>String(m.title||m.name||"").toLowerCase().includes((q||"").toLowerCase()));$("mediaPickerGrid").innerHTML=list.map(([id,m])=>'<button type="button" data-media-url="'+esc(m.url)+'" style="border:1px solid #dce5ef;border-radius:9px;background:#fff;padding:7px;text-align:left;cursor:pointer"><img src="'+esc(m.url)+'" style="width:100%;height:76px;object-fit:cover;border-radius:6px"><span style="display:block;font-size:10px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(m.title||m.name||"Imagem")+'</span></button>').join("")||'<div class="empty">Não há imagens na biblioteca.</div>';};
+  draw("");$("mediaPickerSearch").oninput=e=>draw(e.target.value);$("closeMediaPicker").onclick=()=>host.innerHTML="";
+  $("mediaPickerGrid").onclick=e=>{const b=e.target.closest("[data-media-url]");if(!b)return;$(targetId).value=b.dataset.mediaUrl;$("imageFile").value="";showImagePreview(b.dataset.mediaUrl);host.innerHTML="";notify("Imagem seleccionada da biblioteca.","ok")};
+ }catch(e){host.innerHTML='<div class="notice error">Não foi possível abrir a biblioteca: '+esc(e.message)+'</div>'}
 }
 function previewSelectedImage(){
  const file=$("imageFile").files[0];if(!file)return;
