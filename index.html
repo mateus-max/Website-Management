@@ -816,6 +816,16 @@ main.wrap.apsan-app{margin-top:0!important}
   <button class="navbtn" data-tab="products"><span class="ico">▣</span> Produtos e serviços</button>
   <button class="navbtn" data-tab="posts"><span class="ico">▤</span> Publicações</button>
   <button class="navbtn" data-tab="videos"><span class="ico">▶</span> Vídeos YouTube</button>
+  <button class="navbtn" data-tab="pages"><span class="ico">▧</span> Páginas do website</button>
+  <div class="drawer-menu-heading">GESTÃO EMPRESARIAL</div>
+  <button class="navbtn" data-tab="clients"><span class="ico">♙</span> Clientes</button>
+  <button class="navbtn" data-tab="finance"><span class="ico">₭</span> Financeiro e pagamentos</button>
+  <button class="navbtn" data-tab="reports"><span class="ico">▥</span> Relatórios e estatísticas</button>
+  <div class="drawer-menu-heading">RECURSOS E ADMINISTRAÇÃO</div>
+  <button class="navbtn" data-tab="media"><span class="ico">▧</span> Biblioteca de multimédia</button>
+  <button class="navbtn" data-tab="roles"><span class="ico">♙</span> Utilizadores e permissões</button>
+  <button class="navbtn" data-tab="audit"><span class="ico">◷</span> Histórico de actividades</button>
+  <button class="navbtn" data-tab="settings"><span class="ico">⚙</span> Configurações</button>
   <div class="drawer-divider"></div>
   <details class="token-box" id="publishSettings"><summary>⚙ Definições de publicação</summary><div class="notice warn" style="margin-top:12px">Para publicar conteúdos no GitHub, configure um token com acesso de escrita. O token fica apenas nesta sessão do navegador. Não partilhe o painel com pessoas não autorizadas.</div><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="Token GitHub"><button class="btn soft" id="saveToken">Guardar</button><button class="btn danger" id="clearToken">Limpar</button></div></details>
   <div class="drawer-footer">APSAN, LDA · Gestão do Website Oficial</div>
@@ -834,7 +844,8 @@ const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/";
 const TYPES={
  services:{label:"Serviços",folder:"content/services",fields:["title","category","summary","details","icon","price","image","published"]},
  posts:{label:"Publicações",folder:"content/posts",fields:["title","date","category","excerpt","coverImage","body","published"]},
- videos:{label:"Vídeos YouTube",folder:"content/videos",fields:["title","url","description","published"]}
+ videos:{label:"Vídeos YouTube",folder:"content/videos",fields:["title","url","description","published"]},
+ pages:{label:"Páginas do website",folder:"content/pages",fields:["title","slug","summary","body","published"]}
 };
 let tab=null,items=[],editing=null,token=sessionStorage.getItem("apsan_gh_token")||"";
 const $=id=>document.getElementById(id);
@@ -846,7 +857,7 @@ function yamlValue(v){return JSON.stringify(String(v??""));}
 function makeMarkdown(data,type){
  const keys=TYPES[type].fields.filter(k=>k!=="body");
  let front="---\n"+keys.map(k=>k+": "+(k==="published"?(data[k]?"true":"false"):yamlValue(data[k]||""))).join("\n")+"\n---\n";
- return front+(type==="posts"?(data.body||""):"");
+ return front+((type==="posts"||type==="pages")?(data.body||""):"");
 }
 function parseMarkdown(text){
  const m=text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/),o={};
@@ -915,6 +926,7 @@ function form(item=null){
  if(tab==="services")fields=f("title","Nome do serviço")+f("category","Categoria")+ta("summary","Descrição curta")+ta("details","Detalhes do serviço")+f("icon","Ícone Font Awesome","text","fas fa-briefcase")+'<div class="grid2">'+f("price","Preço (opcional)")+f("image","Imagem (URL directa da fotografia)")+'</div>';
  if(tab==="posts")fields=f("title","Título")+ '<div class="grid2">'+f("date","Data","date")+f("category","Categoria")+'</div>'+ta("excerpt","Resumo")+f("coverImage","Imagem de capa (URL ou caminho)")+ta("body","Conteúdo completo");
  if(tab==="videos")fields=f("title","Título do vídeo")+f("url","Link público do YouTube","url","https://www.youtube.com/watch?v=...")+ta("description","Descrição");
+ if(tab==="pages")fields=f("title","Título da página")+f("slug","Endereço / slug (ex.: sobre-nos)")+ta("summary","Descrição curta")+ta("body","Conteúdo da página");
  $("view").innerHTML='<div class="panel-head"><div><h3>'+(item?"Editar":"Novo")+ " · "+TYPES[tab].label+'</h3><p>Os campos assinalados devem ser preenchidos antes de guardar.</p></div><button class="btn soft" id="backBtn">← Voltar</button></div><div class="form-wrap">'+fields+'<div id="uploadArea"></div><div class="field"><label class="check"><input id="f_published" type="checkbox" '+(String(d.published)==="true"||(!item&&d.published!==false)?"checked":"")+'> Publicar no site oficial</label></div><div class="publish-guidance"><strong>Publicação no site oficial</strong><span>Com esta opção activa, o conteúdo será publicado no site assim que guardar.</span></div><div class="form-actions"><button class="btn primary" id="saveBtn">Publicar agora</button><button class="btn soft" id="cancelBtn">Cancelar</button></div></div>';
  $("backBtn").onclick=render;$("cancelBtn").onclick=render;$("saveBtn").onclick=save;const pub=$("f_published"),saveBtn=$("saveBtn");if(pub&&tab==="posts")pub.addEventListener("change",()=>saveBtn.textContent=pub.checked?"Publicar agora":"Guardar como rascunho");setupEditorExtras();
 }
@@ -1001,7 +1013,7 @@ async function removeItem(item){
  catch(e){notify("Não foi possível eliminar: "+e.message,"error");}
 }
 function youtubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||(u.pathname.match(/\/(?:embed|shorts)\/([^/]+)/)||[])[1];}catch(e){}return null;}
-document.querySelectorAll(".navbtn").forEach(b=>b.onclick=async()=>{tab=b.dataset.tab;document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x===b));closeAdminMenu();if(tab==="home"){tab=null;document.body.classList.remove("admin-section-open");$("workspace").hidden=true;$("homeScreen").hidden=false;$("view").innerHTML="";return;}document.body.classList.add("admin-section-open");$("homeScreen").hidden=true;$("workspace").hidden=false;const labels={appointments:"Agendamentos de Consultas",serviceRequests:"Solicitações de Serviços",products:"Produtos e serviços",videos:"Vídeos YouTube",orders:"Encomendas / Pedidos",services:"Serviços",posts:"Publicações"};$("workspaceLabel").textContent=labels[tab]||"Gestão";try{if(tab==="appointments"&&window.apsanOpenAppointments)return await window.apsanOpenAppointments();if(tab==="posts"&&window.apsanOpenPosts)return await window.apsanOpenPosts();if(tab==="serviceRequests"&&window.apsanOpenServiceRequests)return await window.apsanOpenServiceRequests();if(tab==="products"&&window.apsanOpenProducts)return await window.apsanOpenProducts();if(tab==="videos"&&window.apsanOpenVideos)return await window.apsanOpenVideos();if(tab==="orders"&&window.apsanOpenOrders)return await window.apsanOpenOrders();if(tab==="services"||tab==="posts"){await load();render();return;}notify("Esta secção ainda não está disponível. Atualize a página e tente novamente.","error");}catch(e){notify("Não foi possível abrir esta secção: "+e.message,"error");console.error("[APSAN navigation]",e);}});
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=async()=>{tab=b.dataset.tab;document.querySelectorAll(".navbtn").forEach(x=>x.classList.toggle("active",x===b));closeAdminMenu();if(tab==="home"){tab=null;document.body.classList.remove("admin-section-open");$("workspace").hidden=true;$("homeScreen").hidden=false;$("view").innerHTML="";return;}document.body.classList.add("admin-section-open");$("homeScreen").hidden=true;$("workspace").hidden=false;const labels={appointments:"Agendamentos de Consultas",serviceRequests:"Solicitações de Serviços",products:"Produtos e serviços",videos:"Vídeos YouTube",orders:"Encomendas / Pedidos",services:"Serviços",posts:"Publicações",pages:"Páginas do website",clients:"Clientes",finance:"Financeiro e pagamentos",reports:"Relatórios e estatísticas",media:"Biblioteca de multimédia",roles:"Utilizadores e permissões",audit:"Histórico de actividades",settings:"Configurações"};$("workspaceLabel").textContent=labels[tab]||"Gestão";try{if(tab==="appointments"&&window.apsanOpenAppointments)return await window.apsanOpenAppointments();if(tab==="posts"&&window.apsanOpenPosts)return await window.apsanOpenPosts();if(tab==="serviceRequests"&&window.apsanOpenServiceRequests)return await window.apsanOpenServiceRequests();if(tab==="products"&&window.apsanOpenProducts)return await window.apsanOpenProducts();if(tab==="videos"&&window.apsanOpenVideos)return await window.apsanOpenVideos();if(tab==="orders"&&window.apsanOpenOrders)return await window.apsanOpenOrders();if(["clients","finance","reports","media","roles","audit","settings"].includes(tab)&&window.apsanOpenBusinessSection)return await window.apsanOpenBusinessSection(tab);if(["services","posts","pages"].includes(tab)){await load();render();return;}notify("Esta secção ainda não está disponível. Atualize a página e tente novamente.","error");}catch(e){notify("Não foi possível abrir esta secção: "+e.message,"error");console.error("[APSAN navigation]",e);}});
 
 const adminMenu=$("adminSideMenu"),adminBackdrop=$("adminMenuBackdrop"),menuToggle=$("adminMenuToggle"),profilePopover=$("adminProfilePopover");
 function openAdminMenu(){adminMenu.classList.add("open");adminBackdrop.classList.add("open");}
@@ -1041,6 +1053,7 @@ window.apsanFirebase={auth,db,ref,get,set,push,update,remove,onValue};
 <script src="posts-admin.js?v=1"></script>
 <script src="videos-admin.js?v=4"></script>
 <script type="module" src="orders-admin.js?v=5"></script>
+<script src="business-admin.js?v=1"></script>
 
 <script>
 document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");if(!q)return;e.preventDefault();const target=q.dataset.quick;const nav=document.querySelector('.navbtn[data-tab="'+target+'"]');if(nav)nav.click();});</script>
