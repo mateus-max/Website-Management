@@ -64,4 +64,4 @@ Esta integração não fica activa apenas com o GitHub Pages. É necessário pub
 
 ### Limitações desta primeira versão
 
-A interface já permite iniciar OAuth, listar pastas e mensagens, pesquisar, abrir conteúdo, compor e enviar mensagens. O suporte completo a anexos, rascunhos, etiquetas, marcar como lida/não lida e mover mensagens exige a implementação/teste adicional dos respectivos endpoints e payloads Zoho. O Worker e a interface ainda precisam de configuração e validação com uma conta Zoho real antes de serem considerados operacionais.
+A interface já permite iniciar OAuth, listar pastas e mensagens, pesquisar, abrir conteúdo, marcar mensagens como lidas, compor, enviar e responder mensagens. O suporte a anexos, rascunhos, etiquetas, marcar como não lida e mover mensagens ainda exige implementação/teste adicional dos respectivos endpoints e payloads Zoho. O Worker e a interface ainda precisam de configuração e validação com uma conta Zoho real antes de serem considerados operacionais.
