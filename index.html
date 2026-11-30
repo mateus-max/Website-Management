@@ -1059,8 +1059,9 @@ window.apsanFirebase={auth,db,ref,get,set,push,update,remove,onValue};
 document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");if(!q)return;e.preventDefault();const target=q.dataset.quick;const nav=document.querySelector('.navbtn[data-tab="'+target+'"]');if(nav)nav.click();});</script>
 <script>
 (function(){
- const nodes={appointments:"apsanMedicalAppointments",requests:"apsanServiceRequests",orders:"apsanOrders"};
- const data={appointments:{},requests:{},orders:{}};
+ const nodes={appointments:"apsanMedicalAppointments",requests:"apsanServiceRequests",orders:"apsanOrders",posts:"apsanPosts",videos:"apsanVideos"};
+ const data={appointments:{},requests:{},orders:{},posts:{},videos:{}};
+ const firebaseContentReady={posts:false,videos:false};
  const $=id=>document.getElementById(id);
  const safe=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const rows=o=>Object.entries(o||{}).filter(x=>x[1]&&typeof x[1]==="object").map(x=>Object.assign({id:x[0]},x[1]));
@@ -1069,7 +1070,10 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");i
  function render(){
   const a=rows(data.appointments),r=rows(data.requests),o=rows(data.orders);
   const put=(id,v)=>{if($(id))$(id).textContent=v};
+  const postRows=rows(data.posts),videoRows=rows(data.videos);
   put("metricAppointments",a.length);put("metricRequests",r.length);put("metricOrders",o.length);
+  if(firebaseContentReady.posts)put("metricPosts",postRows.length);
+  if(firebaseContentReady.videos)put("metricVideos",videoRows.length);
   put("metricAppointmentsNew",a.filter(x=>!x.status||x.status==="new").length+" novos / por analisar");
   put("metricRequestsNew",r.filter(x=>!x.status||x.status==="new").length+" novos / por analisar");
   put("metricOrdersNew",o.filter(x=>!x.status||x.status==="pending_payment").length+" pendentes");
@@ -1077,6 +1081,8 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");i
   a.forEach(x=>all.push({kind:"Consulta",icon:"▣",title:x.name||"Paciente sem nome",detail:x.specialist||"Pedido de consulta",time:Number(x.createdAt||0),target:"appointments"}));
   r.forEach(x=>all.push({kind:"Solicitação",icon:"▤",title:x.serviceTitle||x.serviceName||"Serviço solicitado",detail:x.customerName||x.name||"Cliente",time:Number(x.createdAt||0),target:"serviceRequests"}));
   o.forEach(x=>all.push({kind:"Encomenda",icon:"▱",title:x.productName||"Encomenda",detail:x.buyerName||"Cliente",time:Number(x.createdAt||0),target:"orders"}));
+  postRows.forEach(x=>all.push({kind:"Publicação",icon:"▤",title:x.title||"Publicação",detail:x.category||"Conteúdo publicado",time:Number(x.updatedAt||x.createdAt||0),target:"posts"}));
+  videoRows.forEach(x=>all.push({kind:"Vídeo",icon:"▶",title:x.title||"Vídeo",detail:x.category||"Vídeo YouTube",time:Number(x.updatedAt||x.createdAt||0),target:"videos"}));
   all.sort((x,y)=>y.time-x.time);
   const recent=$("dashboardRecent");
   if(recent)recent.innerHTML=all.length?all.slice(0,6).map(x=>'<button type="button" class="recent-row" data-overview-target="'+x.target+'"><span class="recent-icon">'+x.icon+'</span><span class="recent-copy"><strong>'+safe(x.title)+'</strong><small>'+safe(x.detail)+' · '+safe(date(x.time))+'</small></span><span class="recent-kind">'+x.kind+'</span></button>').join(""):'<div class="dashboard-empty">Ainda não existem consultas, solicitações ou encomendas registadas.</div>';
@@ -1119,7 +1125,7 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");i
  window.apsanDashboardContentUpdated=contentUpdate;
  function start(){
   const fb=window.apsanFirebase;if(!fb)return false;
-  Object.entries(nodes).forEach(([key,path])=>fb.onValue(fb.ref(fb.db,path),snap=>{data[key]=snap.val()||{};status("systemFirebase",true,"Ligação activa · dados actualizados");render();},err=>status("systemFirebase",false,"Sem acesso: "+(err.code||err.message))));
+  Object.entries(nodes).forEach(([key,path])=>fb.onValue(fb.ref(fb.db,path),snap=>{data[key]=snap.val()||{};if(key==="posts"||key==="videos")firebaseContentReady[key]=true;status("systemFirebase",true,"Ligação activa · dados actualizados");render();},err=>status("systemFirebase",false,"Sem acesso: "+(err.code||err.message))));
   status("systemGithub",!!($("connectionBadge")&&$("connectionBadge").textContent.includes("ligado")),$("connectionBadge")?$("connectionBadge").textContent:"A verificar");
   if($("dashboardSearch"))$("dashboardSearch").addEventListener("input",search);
   if($("dashboardRefresh"))$("dashboardRefresh").onclick=()=>{render();if(window.apsanDashboardContent)contentUpdate(window.apsanDashboardContent);};
