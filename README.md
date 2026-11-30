@@ -34,3 +34,34 @@ Depois de guardar no GitHub, o site apresenta os conteúdos marcados como public
 
 ## Publicação do painel
 O ficheiro `index.html` é a interface do painel. Para o abrir publicamente, o GitHub Pages deve estar ativado neste repositório e configurado para publicar a branch `main` a partir da raiz.
+
+
+## Integração Zoho Mail (Cloudflare Worker)
+
+O painel inclui a secção **E-mail corporativo**, com interface para ligar a conta Zoho por OAuth 2.0 e consultar pastas/mensagens, pesquisar, abrir mensagens, escrever e enviar e-mails. O backend fica em `cloudflare/zoho-mail-worker/src/index.js`; o painel em `email-admin.js`.
+
+### Configuração obrigatória antes de utilizar
+
+Esta integração não fica activa apenas com o GitHub Pages. É necessário publicar o Worker na conta Cloudflare da APSAN e registar uma aplicação Server-based no Zoho API Console.
+
+1. Criar uma namespace **Workers KV** chamada `MAIL_TOKENS` e copiar o respetivo ID para `cloudflare/zoho-mail-worker/wrangler.toml`, substituindo `SUBSTITUIR_PELO_ID_DO_KV`.
+2. No Zoho API Console, criar uma aplicação do tipo **Server-based Applications**. Configurar como Redirect URI exactamente o endereço `https://SEU-WORKER.workers.dev/auth/callback`.
+3. Na configuração do Worker, adicionar estes secrets:
+   - `ZOHO_CLIENT_ID`: Client ID da aplicação Zoho;
+   - `ZOHO_CLIENT_SECRET`: Client Secret da aplicação Zoho;
+   - `TOKEN_ENCRYPTION_KEY`: chave aleatória base64 de 32 bytes (gerar com `openssl rand -base64 32`).
+4. Confirmar as variáveis `FIREBASE_PROJECT_ID`, `FRONTEND_ORIGIN`, `ZOHO_ACCOUNTS_BASE`, `ZOHO_API_BASE` e `ZOHO_REDIRECT_URI` no `wrangler.toml`. Os endereços Zoho devem corresponder ao data center onde a conta está alojada; os valores .com são apenas o padrão inicial.
+5. Publicar o Worker com Wrangler a partir da raiz do repositório: `npx wrangler deploy --config cloudflare/zoho-mail-worker/wrangler.toml`.
+6. No `index.html`, substituir o valor vazio de `window.APSAN_ZOHO_API` pelo URL HTTPS do Worker, por exemplo `https://SEU-WORKER.workers.dev`, e publicar a alteração no GitHub Pages.
+7. No Zoho, autorizar a aplicação através do botão **Ligar ao Zoho Mail** no painel.
+
+### Segurança
+
+- O Worker valida o Firebase ID token e limita o acesso ao administrador `eduardo.gabriel@apsanlda.com`.
+- O Client Secret e os tokens Zoho não são colocados no JavaScript do painel.
+- O refresh token é cifrado com AES-GCM antes de ser guardado no Workers KV.
+- Nunca inserir credenciais Zoho, tokens ou segredos no GitHub, no HTML ou no Firebase Realtime Database.
+
+### Limitações desta primeira versão
+
+A interface já permite iniciar OAuth, listar pastas e mensagens, pesquisar, abrir conteúdo, compor e enviar mensagens. O suporte completo a anexos, rascunhos, etiquetas, marcar como lida/não lida e mover mensagens exige a implementação/teste adicional dos respectivos endpoints e payloads Zoho. O Worker e a interface ainda precisam de configuração e validação com uma conta Zoho real antes de serem considerados operacionais.
