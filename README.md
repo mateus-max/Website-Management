@@ -6,6 +6,7 @@ Painel administrativo próprio da APSAN, LDA, com acesso direto e sem ecrã de l
 - Dashboard com contagem de serviços, publicações e vídeos;
 - Criar, editar, pesquisar e eliminar serviços;
 - Criar, editar, pesquisar e eliminar notícias e artigos;
+- Criar, editar, pesquisar e eliminar páginas institucionais com modelos, editor Markdown, pré-visualização e URLs por slug;
 - Editor de texto simples com negrito, itálico, títulos e listas;
 - Pré-visualização antes de publicar;
 - Carregamento de imagens diretamente do telemóvel/computador (PNG, JPG, WEBP e GIF, até 8 MB);
@@ -29,7 +30,7 @@ Pastas:
 - `content/videos`: vídeos YouTube;
 - `public/uploads`: imagens carregadas.
 
-Depois de guardar no GitHub, o site apresenta os conteúdos marcados como publicados na próxima leitura da fonte, sujeito à atualização da cache do GitHub/CDN.
+Depois de guardar no GitHub, o site apresenta os conteúdos marcados como publicados na próxima leitura da fonte, sujeito à atualização da cache do GitHub/CDN. As páginas institucionais publicadas podem ser abertas através de `https://apsanlda.com/?page=slug-da-pagina`, usando o slug definido no painel.
 
 ## Publicação do painel
 O ficheiro `index.html` é a interface do painel. Para o abrir publicamente, o GitHub Pages deve estar ativado neste repositório e configurado para publicar a branch `main` a partir da raiz.
