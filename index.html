@@ -710,6 +710,9 @@ main.wrap.apsan-app{margin-top:0!important}
  main.wrap.apsan-app{margin-top:0!important}
 }
 
+
+/* APSAN unified catalogue management cards */
+.catalog-manager{max-width:1240px;margin:0 auto 30px}.catalog-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 20px;padding-bottom:18px;border-bottom:1px solid #dce6f2}.catalog-intro h2{margin:4px 0;color:#0b3265;font-size:27px}.catalog-intro p{margin:0;color:#71839b;font-size:13px}.catalog-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#8298b3}.catalog-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}.catalog-stat{background:#fff;border:1px solid #e0e9f4;border-radius:15px;padding:15px 17px;box-shadow:0 5px 16px #0b2d5508}.catalog-stat span{display:block;color:#71839b;font-size:11px}.catalog-stat strong{display:block;color:#0b3265;font-size:25px;margin-top:4px}.catalog-toolbar{display:flex;gap:10px;align-items:center;margin:0 0 15px}.catalog-search{flex:1;min-width:180px;border:1px solid #d8e3ef;border-radius:12px;background:#fff;padding:13px 15px;color:#17395f;outline:none}.catalog-search:focus{border-color:#1680e9;box-shadow:0 0 0 3px #1680e91a}.catalog-filter{border:1px solid #d8e3ef;border-radius:10px;background:#fff;color:#315477;padding:10px 13px;font-weight:700}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}.catalog-card{overflow:hidden;background:#fff;border:1px solid #dfe8f3;border-radius:16px;box-shadow:0 6px 20px #0a2b5009;min-width:0}.catalog-cover{height:150px;background:linear-gradient(135deg,#e9f1fb,#dce9f8);display:grid;place-items:center;color:#6e8eb3;font-size:34px;overflow:hidden}.catalog-cover img{width:100%;height:100%;object-fit:cover}.catalog-card-body{padding:14px}.catalog-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.catalog-card h3{margin:0;color:#173b69;font-size:15px;line-height:1.35}.catalog-card p{margin:8px 0;color:#72839a;font-size:12px;line-height:1.5;min-height:36px}.catalog-meta{font-size:11px;color:#71839b;margin-top:8px}.catalog-status{display:inline-flex;padding:5px 8px;border-radius:30px;background:#e8f7ef;color:#18784b;font-size:10px;font-weight:800;white-space:nowrap}.catalog-status.draft{background:#fff4df;color:#946414}.catalog-actions{display:flex;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #edf1f6}.catalog-actions button{flex:1}.catalog-empty{padding:38px 18px;text-align:center;background:#fff;border:1px dashed #cbd9e9;border-radius:16px;color:#788ba4}.catalog-empty strong{display:block;color:#254a75;font-size:14px;margin-bottom:6px}.catalog-empty p{font-size:12px;margin:0 0 14px}.catalog-empty .btn{display:inline-flex}@media(max-width:700px){.catalog-intro{align-items:flex-start;flex-direction:column}.catalog-intro .btn{width:100%}.catalog-stats{gap:8px}.catalog-stat{padding:12px}.catalog-stat strong{font-size:21px}.catalog-toolbar{align-items:stretch;flex-direction:column}.catalog-filter{width:100%}.catalog-grid{grid-template-columns:1fr}}
 </style>
 
 <style id="apsan-editorial-form-refresh">
@@ -901,22 +904,22 @@ async function load(){
 }
 function render(){
  if(!tab||!TYPES[tab])return;
- const cfg=TYPES[tab],arr=items[tab]||[];
+ const cfg=TYPES[tab],arr=items[tab]||[],published=arr.filter(x=>x.published===true||String(x.published)==="true").length,drafts=arr.length-published;
  $("homeScreen").hidden=true;$("workspace").hidden=false;$("workspaceLabel").textContent=cfg.label;
- $("view").innerHTML='<div class="panel-head"><div><h3>'+cfg.label+'</h3><p>Cria, edita e publica conteúdos no site oficial.</p></div><button class="btn primary" id="newBtn">＋ Novo conteúdo</button></div><div class="toolbar"><input class="search" id="filter" placeholder="Pesquisar '+cfg.label.toLowerCase()+'…"><button class="btn soft" id="reloadList">↻</button></div><div class="list" id="list"></div>';
- drawList(arr);
- $("newBtn").onclick=()=>form();$("reloadList").onclick=load;
- $("filter").oninput=e=>drawList(arr.filter(x=>JSON.stringify(x).toLowerCase().includes(e.target.value.toLowerCase())));
+ $("view").innerHTML='<div class="catalog-manager"><div class="catalog-intro"><div><span class="catalog-kicker">APSAN · CATÁLOGO E CONTEÚDOS</span><h2>'+cfg.label+'</h2><p>Administre, organize e acompanhe os conteúdos do website oficial.</p></div><button class="btn primary" id="newBtn">＋ Novo '+(tab==="services"?"serviço":"conteúdo")+'</button></div><div class="catalog-stats"><div class="catalog-stat"><span>Total de registos</span><strong>'+arr.length+'</strong></div><div class="catalog-stat"><span>Publicados</span><strong>'+published+'</strong></div><div class="catalog-stat"><span>Rascunhos</span><strong>'+drafts+'</strong></div></div><div class="catalog-toolbar"><input class="catalog-search" id="filter" placeholder="Pesquisar por nome, categoria ou descrição…"><select class="catalog-filter" id="catalogStatus"><option value="all">Todos os estados</option><option value="published">Publicados</option><option value="draft">Rascunhos</option></select><button class="btn soft" id="reloadList" title="Actualizar">↻ Actualizar</button></div><div id="list"></div></div>';
+ const apply=()=>{const q=$("filter").value.toLowerCase(),st=$("catalogStatus").value;drawList(arr.filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&(st==="all"||(st==="published"&&(x.published===true||String(x.published)==="true"))||(st==="draft"&&!(x.published===true||String(x.published)==="true")))));};
+ drawList(arr);$("newBtn").onclick=()=>form();$("reloadList").onclick=load;$("filter").oninput=apply;$("catalogStatus").onchange=apply;
 }
 function drawList(arr){
- const host=$("list");if(!arr.length){host.innerHTML='<div class="empty">Ainda não existem conteúdos nesta secção.<br>Seleciona “Novo conteúdo” para começar.</div>';return;}
- host.innerHTML=arr.map((x,i)=>{
- const title=x.title||"Sem título",sub=tab==="videos"?(x.url||"Vídeo YouTube"):tab==="posts"?(x.date||x.category||"Publicação"):tab==="pages"?(x.slug||x.summary||"Página institucional"):(x.category||"Serviço");
- const thumb=x.image||x.coverImage;
- return '<article class="item"><div class="thumb">'+(thumb?'<img src="'+esc(thumb.startsWith("http")?thumb:RAW+"public/"+thumb)+'">':(tab==="videos"?"▶":tab==="posts"?"▤":"▦"))+'</div><div class="item-main"><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small><span class="badge '+(String(x.published)==="true"?"":"off")+'">'+(String(x.published)==="true"?"Publicado":"Rascunho")+'</span></div><div class="item-actions"><button class="btn soft" data-edit="'+i+'">Editar</button><button class="btn danger" data-del="'+i+'">Eliminar</button></div></article>';
- }).join("");
- host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>form(arr[+b.dataset.edit]));
- host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeItem(arr[+b.dataset.del]));
+ const host=$("list");if(!host)return;
+ if(!arr.length){host.innerHTML='<div class="catalog-empty"><strong>Não foram encontrados conteúdos</strong><p>Experimente alterar a pesquisa ou o filtro. Se esta secção estiver vazia, pode adicionar o primeiro registo.</p><button class="btn primary" id="emptyNew">＋ Novo conteúdo</button></div>';const b=$("emptyNew");if(b)b.onclick=()=>form();return;}
+ host.innerHTML='<div class="catalog-grid">'+arr.map(x=>{
+ const index=(items[tab]||[]).indexOf(x),title=x.title||"Sem título",sub=tab==="videos"?(x.url||"Vídeo YouTube"):tab==="posts"?(x.date||x.category||"Publicação"):tab==="pages"?(x.slug||x.summary||"Página institucional"):(x.category||"Serviço");
+ const thumb=x.image||x.coverImage,pub=x.published===true||String(x.published)==="true",summary=x.summary||x.excerpt||x.description||x.details||x.body||"Sem descrição disponível.",src=thumb?(thumb.startsWith("http")?thumb:RAW+"public/"+thumb):"";
+ return '<article class="catalog-card"><div class="catalog-cover">'+(src?'<img src="'+esc(src)+'" alt="">':(tab==="videos"?"▶":tab==="posts"?"▤":tab==="pages"?"▧":"▦"))+'</div><div class="catalog-card-body"><div class="catalog-card-top"><span class="catalog-meta">'+esc(sub)+'</span><span class="catalog-status '+(pub?"":"draft")+'">'+(pub?"Publicado":"Rascunho")+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p><div class="catalog-actions"><button class="btn soft" data-edit="'+index+'">Editar</button><button class="btn danger" data-del="'+index+'">Eliminar</button></div></div></article>';
+ }).join("")+'</div>';
+ host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>form((items[tab]||[])[+b.dataset.edit]));
+ host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeItem((items[tab]||[])[+b.dataset.del]));
 }
 function form(item=null){
  editing=item;const d=item||{published:true};
