@@ -63,6 +63,7 @@ async function handle(req,env){
  if(path==="/api/content"){const {folderId,messageId}=Object.fromEntries(url.searchParams);return response(await zoho("/api/accounts/"+encodeURIComponent(account)+"/folders/"+encodeURIComponent(folderId)+"/messages/"+encodeURIComponent(messageId)+"/content",env),200,req,env)}
  if(path==="/api/send"&&req.method==="POST"){const d=await req.json();return response(await zoho("/api/accounts/"+encodeURIComponent(account)+"/messages",env,"POST",d),200,req,env)}
  if(path==="/api/reply"&&req.method==="POST"){const d=await req.json();const id=d.messageId;delete d.messageId;return response(await zoho("/api/accounts/"+encodeURIComponent(account)+"/messages/"+encodeURIComponent(id),env,"POST",d),200,req,env)}
+ if(path==="/api/update-message"&&req.method==="POST"){const d=await req.json();return response(await zoho("/api/accounts/"+encodeURIComponent(account)+"/updatemessage",env,"PUT",d),200,req,env)}
  if(path==="/api/update-thread"&&req.method==="POST"){const d=await req.json();return response(await zoho("/api/accounts/"+encodeURIComponent(account)+"/updatethread",env,"PUT",d),200,req,env)}
  return response({error:"Endpoint não encontrado"},404,req,env)
 }
