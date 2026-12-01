@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="104" fill="#fff"/>
+<circle cx="256" cy="176" r="105" fill="#e8f2ff" stroke="#0b4b91" stroke-width="18"/>
+<path d="M158 176c28-52 69-82 111-94M354 176c-27 52-69 82-110 94M256 71v210M151 176h210" fill="none" stroke="#0b4b91" stroke-width="12" stroke-linecap="round"/>
+<path d="M74 314c62-48 132-69 209-64 61 4 107 23 155 55" fill="none" stroke="#d92335" stroke-width="22" stroke-linecap="round"/>
+<path d="M80 350h352" stroke="#0b4b91" stroke-width="12" stroke-linecap="round"/>
+<text x="256" y="414" font-family="Arial,sans-serif" font-size="76" font-weight="900" text-anchor="middle" fill="#0b3d78">APSAN</text>
+<text x="256" y="458" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="3" text-anchor="middle" fill="#b51e2c">MANAGEMENT</text>
+</svg>
