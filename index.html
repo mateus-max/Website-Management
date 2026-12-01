@@ -1354,7 +1354,7 @@ function initSiteVisualEditor(html){
  const frame=$("siteVisualFrame");if(!frame)return;
  apsanSiteVisualDoc=null;apsanSelectedVisualImage=null;apsanVisualBaseInjected=false;
  let source=String(html||"");
- if(!/<base\\b/i.test(source)){
+ if(!/<base\b/i.test(source)){
   source=source.replace(/<head([^>]*)>/i,'<head$1><base data-apsan-editor-base="1" href="https://apsanlda.com/">');
   apsanVisualBaseInjected=true;
  }
@@ -1382,13 +1382,13 @@ function initSiteVisualEditor(html){
   if(!apsanSelectedVisualImage){notify("Clique primeiro numa imagem da pré-visualização para a seleccionar.","warn");return;}
   const url=window.prompt("Cole o endereço público da nova imagem:",apsanSelectedVisualImage.getAttribute("src")||"");
   if(url===null)return;
-  if(!/^https?:\\/\\//i.test(url)&&!url.startsWith("/")&&!url.startsWith("data:image/")){notify("Indique um endereço válido de imagem.","error");return;}
+  if(!/^https?:\/\//i.test(url)&&!url.startsWith("/")&&!url.startsWith("data:image/")){notify("Indique um endereço válido de imagem.","error");return;}
   apsanSelectedVisualImage.setAttribute("src",url.trim());
   const alt=window.prompt("Descrição da imagem (texto alternativo):",apsanSelectedVisualImage.getAttribute("alt")||"");
   if(alt!==null)apsanSelectedVisualImage.setAttribute("alt",alt.trim());
   $("siteVisualTip").textContent="Imagem substituída na pré-visualização. Clique em Guardar e aplicar alterações para publicar.";
  };
- $("siteUndo").onclick=()=>{if(apsanSiteVisualDoc){apsanSiteVisualDoc.execCommand("undo");}};
+ $("siteUndo").onclick=()=>{if(apsanSiteVisualDoc)apsanSiteVisualDoc.execCommand("undo");};
  $("siteMediaLibrary").onclick=async()=>{
   const host=$("siteMediaPickerHost"),fb=window.apsanFirebase;if(!host)return;
   if(!apsanSelectedVisualImage){notify("Seleccione primeiro a imagem que pretende substituir.","warn");return;}
@@ -1396,7 +1396,7 @@ function initSiteVisualEditor(html){
   host.innerHTML='<div class="previewbox"><strong>A carregar biblioteca de imagens…</strong></div>';
   try{
    const snap=await fb.get(fb.ref(fb.db,"apsanMediaLibrary")),raw=snap&&snap.exists()?snap.val():{};
-   const entries=Object.entries(raw||{}).filter(([id,m])=>m&&m.url&&(/^image\\//i.test(m.mimeType||"")||/\\.(png|jpe?g|gif|webp|svg)(\\?|$)/i.test(m.url)));
+   const entries=Object.entries(raw||{}).filter(([id,m])=>m&&m.url&&(/^image\//i.test(m.mimeType||"")||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(m.url)));
    host.innerHTML='<div class="previewbox"><div class="panel-head"><strong>Escolher imagem da biblioteca</strong><button type="button" class="btn soft" id="closeSiteMedia">Fechar</button></div><div class="site-media-grid" id="siteMediaGrid"></div></div>';
    $("closeSiteMedia").onclick=()=>host.innerHTML="";
    $("siteMediaGrid").innerHTML=entries.map(([id,m])=>'<button type="button" class="site-media-item" data-site-media="'+esc(m.url)+'"><img src="'+esc(m.url)+'" alt=""><span>'+esc(m.title||m.name||"Imagem")+'</span></button>').join("")||'<p>A biblioteca ainda não contém imagens.</p>';
@@ -1413,7 +1413,7 @@ function serializeSiteVisualEditor(){
  const editingStyle=doc.getElementById("apsanVisualEditorStyle");if(editingStyle)editingStyle.remove();
  doc.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));
  if(apsanVisualBaseInjected){const base=doc.querySelector('base[data-apsan-editor-base="1"]');if(base)base.remove();}
- return "<!DOCTYPE html>\\n"+doc.documentElement.outerHTML;
+ return "<!DOCTYPE html>\n"+doc.documentElement.outerHTML;
 }
 
 function save(){
