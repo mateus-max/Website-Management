@@ -1354,6 +1354,7 @@ function renderAppearance(){
   return apsanHomeHtmlCache.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
  };
  const themedHTML=(html,t)=>{
+  html=html.replace(/<section\s+id=["']home["'][^>]*>/i,tag=>tag.replace(/\sdata-apsan-theme=["'][^"']*["']/i,"")+' data-apsan-theme="'+t.id+'"');
   const style='<style id="apsan-home-theme-customization" data-theme-id="'+t.id+'">'+apsanThemeCss(t)+'</style>';
   if(/<style\b[^>]*id=["']apsan-home-theme-customization["'][^>]*>[\s\S]*?<\/style>/i.test(html))html=html.replace(/<style\b[^>]*id=["']apsan-home-theme-customization["'][^>]*>[\s\S]*?<\/style>/i,style);
   else html=html.replace("</head>",'<base href="https://apsanlda.com/">'+style+"</head>");
@@ -1393,7 +1394,7 @@ function renderAppearance(){
    const meta=await apiSite("index.html?ref="+SITE_BRANCH);
    const raw=await fetch("https://raw.githubusercontent.com/"+SITE_OWNER+"/"+SITE_REPO+"/"+SITE_BRANCH+"/index.html?v="+Date.now(),{cache:"no-store"});
    if(!raw.ok)throw new Error("Não foi possível obter a versão actual da página inicial.");
-   let html=await raw.text();const style='<style id="apsan-home-theme-customization" data-theme-id="'+t.id+'">'+apsanThemeCss(t)+'</style>';
+   let html=await raw.text();html=html.replace(/<section\s+id=["']home["'][^>]*>/i,tag=>tag.replace(/\sdata-apsan-theme=["'][^"']*["']/i,"")+' data-apsan-theme="'+t.id+'"');const style='<style id="apsan-home-theme-customization" data-theme-id="'+t.id+'">'+apsanThemeCss(t)+'</style>';
    if(/<style\b[^>]*id=["']apsan-home-theme-customization["'][^>]*>[\s\S]*?<\/style>/i.test(html))html=html.replace(/<style\b[^>]*id=["']apsan-home-theme-customization["'][^>]*>[\s\S]*?<\/style>/i,style);
    else html=html.replace("</head>",style+"</head>");
    const payload={message:"Aplicar modelo visual da página inicial: "+t.name,content:btoa(unescape(encodeURIComponent(html))),sha:meta.sha,branch:SITE_BRANCH};
