@@ -1347,7 +1347,6 @@ async function uploadSelectedImage(){
  await api(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Carregar imagem: "+filename,content:base64})});
  return "uploads/"+filename;
 }
-async 
 // APSAN visual page editor: edits the rendered page, never exposes HTML source to the administrator.
 let apsanSiteVisualDoc=null,apsanSelectedVisualImage=null,apsanVisualBaseInjected=false;
 function initSiteVisualEditor(html){
@@ -1416,7 +1415,7 @@ function serializeSiteVisualEditor(){
  return "<!DOCTYPE html>\n"+doc.documentElement.outerHTML;
 }
 
-function save(){
+async function save(){
  if(editing&&editing._siteFile){if(!siteToken){const supplied=window.prompt("Para editar a página oficial, cole um Token GitHub com permissão Contents: Read and write no repositório apsanlda1-ctrl/APSAN-LDA. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Edição cancelada: falta a autorização do repositório do website.","error");return;}siteToken=supplied.trim();sessionStorage.setItem("apsan_site_gh_token",siteToken);}}else if(!token){const supplied=window.prompt("Para guardar páginas CMS, cole um Token GitHub com permissão Contents: Read and write no repositório mateus-max/Website-Management. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
  const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published"){if(el)data[k]=el.checked;}else if(el)data[k]=el.value.trim();});
  if(editing&&editing._siteFile){
