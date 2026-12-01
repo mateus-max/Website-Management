@@ -1124,6 +1124,65 @@ button,.btn,.navbtn,input,select,textarea{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
  .side,.menu-backdrop,*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* APSAN mobile visual system v2 — navy drawer, bottom navigation and clear contrast */
+@media(max-width:760px){
+ body{background:#f1f6fc!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ .top{min-height:70px!important;padding:9px 12px!important;background:#fff!important;border-bottom:3px solid #d9b84e!important}
+ .brand{gap:9px!important;min-width:0!important}
+ .brand img,.brand .logo{width:42px!important;height:42px!important;object-fit:contain!important}
+ .brand h1{font-size:15px!important;color:#102f57!important;font-weight:900!important}
+ .brand p{font-size:9px!important;color:#65758a!important;line-height:1.25!important}
+ .top-actions{gap:6px!important}
+ .top-icon{width:38px!important;height:38px!important;background:#f1f6fc!important;color:#103a68!important;border:1px solid #d9e4f0!important}
+ .top-icon.menu-trigger{width:44px!important;height:44px!important;background:#082e5c!important;color:#fff!important;border:0!important;font-size:22px!important}
+ .wrap{padding:13px 12px 24px!important}
+ .dashboard-kicker{font-size:10px!important;letter-spacing:1.4px!important;color:#8293a8!important}
+ .dashboard-hero{position:relative!important;overflow:hidden!important;min-height:0!important;padding:23px 19px 22px!important;border-radius:20px!important;background:linear-gradient(125deg,#061f49 0%,#0b4a8e 68%,#0877c9 100%)!important;box-shadow:0 12px 28px #0b376426!important}
+ .dashboard-hero-copy h2{font-size:clamp(25px,7vw,33px)!important;line-height:1.12!important;color:#fff!important}
+ .dashboard-hero-copy h2 span{color:#ffd34f!important}
+ .dashboard-hero-copy p{color:#e5efff!important;font-size:13px!important;line-height:1.55!important}
+ .dashboard-eyebrow{color:#ffd34f!important;letter-spacing:2px!important;font-size:10px!important}
+ .dashboard-primary{min-height:48px!important;border-radius:12px!important;background:#0877ed!important;color:#fff!important;font-size:14px!important;box-shadow:0 7px 18px #001a3b35!important}
+ .dashboard-global-search{margin:13px 0 20px!important}
+ .dashboard-global-search input{border-radius:13px!important;background:#fff!important;border:1px solid #dce6f1!important;min-height:48px!important}
+ .dashboard-section-heading h3{color:#102f57!important;font-size:19px!important}
+ .dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .dashboard-metric{min-height:116px!important;background:#fff!important;border:1px solid #e1e9f2!important;box-shadow:0 5px 15px #18395c0b!important}
+ .dashboard-card{background:#fff!important;border:1px solid #e1e9f2!important}
+ /* Fully opaque navy drawer: high contrast, consistent from top to bottom */
+ #adminMenuBackdrop{position:fixed!important;inset:0!important;z-index:119!important;background:rgba(2,13,31,.64)!important;backdrop-filter:blur(3px)!important;opacity:0!important;visibility:hidden!important;transition:opacity .22s ease,visibility .22s ease!important}
+ #adminMenuBackdrop.open{opacity:1!important;visibility:visible!important}
+ #adminSideMenu.side{position:fixed!important;z-index:120!important;top:0!important;left:0!important;right:auto!important;bottom:0!important;width:min(345px,88vw)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;padding:17px 15px calc(26px + env(safe-area-inset-bottom))!important;margin:0!important;border:0!important;border-right:1px solid #ffffff20!important;border-radius:0 22px 22px 0!important;background:linear-gradient(180deg,#061d42 0%,#082e5d 56%,#0a3c75 100%)!important;box-shadow:18px 0 48px #00132955!important;transform:translateX(-105%)!important;transition:transform .25s ease!important;display:block!important;color:#f4f8ff!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
+ #adminSideMenu.side.open{transform:translateX(0)!important}
+ #adminSideMenu .drawer-brand{position:sticky!important;top:-17px!important;z-index:3!important;display:flex!important;align-items:center!important;gap:11px!important;padding:9px 3px 17px!important;margin:0 0 16px!important;background:#061d42!important;border-bottom:1px solid #ffffff25!important;color:#fff!important}
+ #adminSideMenu .drawer-brand img{width:43px!important;height:43px!important;object-fit:contain!important;filter:drop-shadow(0 2px 3px #0004)!important}
+ #adminSideMenu .drawer-brand strong{font-size:15px!important;color:#fff!important;font-weight:900!important}
+ #adminSideMenu .drawer-brand small{font-size:10px!important;color:#c5d8f1!important}
+ #adminMenuClose{display:grid!important;place-items:center!important;width:39px!important;height:39px!important;min-width:39px!important;border:1px solid #ffffff30!important;border-radius:50%!important;background:#ffffff16!important;color:#fff!important;font-size:25px!important}
+ #adminSideMenu .drawer-menu-heading{display:block!important;margin:18px 8px 7px!important;padding:0 4px 7px!important;color:#9dc5ee!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.8px!important;border-bottom:1px solid #ffffff20!important}
+ #adminSideMenu .navbtn{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;width:100%!important;min-height:49px!important;margin:3px 0!important;padding:11px 13px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#f2f7ff!important;text-align:left!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;white-space:normal!important;box-shadow:none!important}
+ #adminSideMenu .navbtn .ico{display:inline-grid!important;place-items:center!important;width:25px!important;min-width:25px!important;color:#b9d8f7!important;font-size:18px!important}
+ #adminSideMenu .navbtn.active,#adminSideMenu .navbtn:focus-visible{background:linear-gradient(100deg,#0878f9,#075bc6)!important;border-color:#318be8!important;border-left:4px solid #f2c94c!important;color:#fff!important;box-shadow:0 7px 18px #001b3b40!important}
+ #adminSideMenu .navbtn.active .ico{color:#fff!important}
+ #adminSideMenu .drawer-divider{height:1px!important;background:#ffffff25!important;margin:17px 4px!important}
+ #adminSideMenu .token-box{margin:12px 0!important;padding:12px!important;background:#ffffff12!important;border:1px solid #ffffff2c!important;border-radius:12px!important;color:#fff!important}
+ #adminSideMenu .token-box summary{color:#fff!important;font-size:12px!important}
+ #adminSideMenu .token-box .notice{background:#fff7e8!important;color:#725313!important}
+ #adminSideMenu .token-box input{background:#fff!important;color:#132e50!important}
+ #adminSideMenu .drawer-footer{padding:16px 5px 5px!important;color:#c5d8f1!important;font-size:10px!important;border-top:1px solid #ffffff25!important;margin-top:14px!important}
+ /* Persistent, thumb-friendly primary shortcuts */
+ #apsan-mobile-bottom-nav{display:grid!important;position:fixed!important;z-index:70!important;left:0!important;right:0!important;bottom:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #dbe5f0!important;box-shadow:0 -7px 22px #0a2c5014!important}
+ #apsan-mobile-bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:53px!important;padding:5px 2px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#60758e!important}
+ #apsan-mobile-bottom-nav button span{font-size:20px!important;line-height:1!important;font-weight:800!important}
+ #apsan-mobile-bottom-nav button small{font-size:9px!important;font-weight:750!important;line-height:1.2!important}
+ #apsan-mobile-bottom-nav button.active{background:#eaf3ff!important;color:#075fba!important}
+ #apsan-mobile-bottom-nav button.active span{color:#0878e8!important}
+ body.admin-section-open #apsan-mobile-bottom-nav{display:none!important}
+ .workspace-top{top:70px!important}
+ .aps-builder-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:761px){#apsan-mobile-bottom-nav{display:none!important}}
 </style>
 </head>
 <body>
@@ -1226,6 +1285,13 @@ button,.btn,.navbtn,input,select,textarea{touch-action:manipulation}
    <footer class="dashboard-footer">APSAN, LDA <span>·</span> Gestão do Website Oficial</footer>
   </div>
  </section>
+ <nav id="apsan-mobile-bottom-nav" aria-label="Atalhos principais">
+  <button type="button" data-mobile-tab="home" class="active"><span>⌂</span><small>Início</small></button>
+  <button type="button" data-mobile-tab="posts"><span>▤</span><small>Conteúdos</small></button>
+  <button type="button" data-mobile-tab="services"><span>▦</span><small>Serviços</small></button>
+  <button type="button" data-mobile-tab="appearance"><span>🎨</span><small>Temas</small></button>
+  <button type="button" data-mobile-tab="more"><span>•••</span><small>Mais</small></button>
+ </nav>
  <div class="menu-backdrop" id="adminMenuBackdrop"></div>
  <aside class="side" id="adminSideMenu" aria-label="Menu de gestão">
   <div class="drawer-brand"><img src="/icons/apsan-icon.svg" alt="APSAN"><div><strong>APSAN Management</strong><small>Painel administrativo</small></div><button type="button" id="adminMenuClose" aria-label="Fechar menu">×</button></div>
@@ -1839,6 +1905,15 @@ function openAdminMenu(){adminMenu.classList.add("open");adminBackdrop.classList
 function closeAdminMenu(){adminMenu.classList.remove("open");adminBackdrop.classList.remove("open");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");}
 function toggleAdminMenu(){const opening=!adminMenu.classList.contains("open");if(opening)openAdminMenu();else closeAdminMenu();if(menuToggle)menuToggle.setAttribute("aria-expanded",String(opening));}
 menuToggle.onclick=toggleAdminMenu;$("workspaceMenu").onclick=openAdminMenu;
+$("adminMenuClose").onclick=closeAdminMenu;
+adminBackdrop.onclick=closeAdminMenu;
+document.querySelectorAll("#apsan-mobile-bottom-nav [data-mobile-tab]").forEach(button=>button.addEventListener("click",()=>{
+ const destination=button.dataset.mobileTab;
+ if(destination==="more"){openAdminMenu();return;}
+ const target=document.querySelector('#adminSideMenu .navbtn[data-tab="'+destination+'"]');
+ if(target)target.click();
+}));
+
 $("workspaceBack").onclick=()=>{tab=null;try{history.replaceState(null,"",location.pathname+location.search);sessionStorage.removeItem("apsan_management_active_tab");}catch(e){}document.body.classList.remove("admin-section-open");$("workspace").hidden=true;$("homeScreen").hidden=false;$("view").innerHTML="";document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));closeAdminMenu();};
 const adminMenuClose=$("adminMenuClose");if(adminMenuClose)adminMenuClose.onclick=closeAdminMenu;if(adminBackdrop)adminBackdrop.onclick=closeAdminMenu;
 document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",closeAdminMenu));
