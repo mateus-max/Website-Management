@@ -2,7 +2,14 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071d3b">
+<meta name="theme-color" content="#082b5b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icons/apsan-icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="APSAN">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="APSAN Management">
+<meta name="description" content="APSAN Management — gestão do website oficial da APSAN, LDA.">
 <title>APSAN | Gestão de Conteúdos</title>
 <style>
 :root{--navy:#071d3b;--navy2:#0b2b53;--blue:#0878c9;--cyan:#38bdf8;--gold:#d6ad55;--ink:#172b45;--muted:#718096;--bg:#f2f5f9;--line:#e0e7ef;--white:#fff;--green:#159b69;--red:#d94b55}
@@ -1188,5 +1195,13 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");i
  }
  let tries=0;const timer=setInterval(()=>{if(start()||++tries>100)clearInterval(timer);},150);
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+      .catch(error => console.error("APSAN PWA: falha ao registar Service Worker", error));
+  });
+}
 </script>
 </body></html>
