@@ -877,6 +877,26 @@ body.admin-section-open .aps-appointments{max-width:none!important}
  body.admin-section-open #view{width:100%!important;max-width:none!important}
 }
 
+
+/* APSAN — legendas longas com expansão progressiva em todos os módulos */
+#view .aps-readmore-text{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;
+ -webkit-line-clamp:4!important;line-clamp:4!important;overflow:hidden!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#view .aps-readmore-text.aps-readmore-expanded{
+ display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;
+ overflow:visible!important;
+}
+#view .aps-readmore-toggle{
+ display:inline-flex;align-items:center;gap:6px;margin:7px 0 2px;padding:5px 0;
+ border:0;background:transparent;color:#075eb3;font:700 12px/1.4 inherit;
+ cursor:pointer;text-decoration:none;
+}
+#view .aps-readmore-toggle:hover{text-decoration:underline;color:#063d78}
+#view .aps-readmore-toggle[hidden]{display:none!important}
+@media(max-width:600px){#view .aps-readmore-text{-webkit-line-clamp:3!important;line-clamp:3!important}#view .aps-readmore-text.aps-readmore-expanded{-webkit-line-clamp:unset!important;line-clamp:unset!important}}
+
 </style></head>
 <body>
 <div id="apsanLogin">
@@ -1358,6 +1378,71 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quick]");i
  let tries=0;const timer=setInterval(()=>{if(start()||++tries>100)clearInterval(timer);},150);
 })();
 </script>
+
+<script id="apsan-readmore-all-modules">
+(function(){
+ "use strict";
+ const ROOT="#view";
+ const SELECTOR=[
+  ".ap-card-body p",
+  ".aps-row-main small",
+  ".aps-detail-field strong",
+  ".aps-detail-field small",
+  ".ba-row-main small",
+  ".ba-row-main strong",
+  ".ba-card p",
+  ".catalog-manager p",
+  ".pages-workspace p",
+  ".form-wrap .help-line",
+  ".aps-detail-section p",
+  ".aps-patient-title p",
+  ".aps-doc-head small",
+  ".zoho-frame-note"
+ ].join(",");
+ const processed=new WeakSet();
+ function prepare(root){
+  if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll(SELECTOR).forEach(function(el){
+   if(processed.has(el)||el.closest("form,textarea,label,button"))return;
+   const raw=(el.textContent||"").trim();
+   if(raw.length<95)return;
+   processed.add(el);
+   el.classList.add("aps-readmore-text");
+   const btn=document.createElement("button");
+   btn.type="button";btn.className="aps-readmore-toggle";btn.textContent="Ver mais";
+   btn.hidden=true;
+   el.insertAdjacentElement("afterend",btn);
+   requestAnimationFrame(function(){
+    if(el.scrollHeight>el.clientHeight+3)btn.hidden=false;
+    else{el.classList.remove("aps-readmore-text");btn.remove();}
+   });
+  });
+ }
+ function init(){
+  const root=document.querySelector(ROOT);if(!root)return;
+  prepare(root);
+  const observer=new MutationObserver(function(records){
+   records.forEach(function(rec){
+    rec.addedNodes.forEach(function(node){
+     if(node.nodeType!==1)return;
+     if(node.matches&&node.matches(SELECTOR)){
+      const parent=node.parentElement;if(parent)prepare(parent);
+     }else prepare(node);
+    });
+   });
+  });
+  observer.observe(root,{childList:true,subtree:true});
+  root.addEventListener("click",function(e){
+   const btn=e.target.closest(".aps-readmore-toggle");if(!btn)return;
+   const el=btn.previousElementSibling;if(!el||!el.classList.contains("aps-readmore-text"))return;
+   const expanded=el.classList.toggle("aps-readmore-expanded");
+   btn.textContent=expanded?"Ver menos":"Ver mais";
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
