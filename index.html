@@ -1328,11 +1328,26 @@ async function uploadSelectedImage(){
 async function save(){
  if(!token){const supplied=window.prompt("Para guardar conteúdos e editar as páginas reais do website, cole um Token GitHub com permissão Contents: Read and write nos dois repositórios: mateus-max/Website-Management e apsanlda1-ctrl/APSAN-LDA. O token será guardado apenas nesta sessão do navegador.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário e não foi perdido.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
  const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published")data[k]=el.checked;else if(el)data[k]=el.value.trim();});
+ if(editing&&editing._siteFile){
+  if(!data.body){notify("O código HTML não pode ficar vazio.","error");return;}
+  const btn=$("saveBtn");btn.disabled=true;btn.textContent="A aplicar no website…";
+  try{
+   const payload={message:"Actualizar página oficial APSAN: "+editing.title,content:btoa(unescape(encodeURIComponent(data.body))),sha:editing._sha};
+   await apiSite(editing._filename,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   notify("Página oficial actualizada com sucesso. A alteração foi gravada no repositório APSAN-LDA.","ok");
+   await load();
+  }catch(e){
+   const msg=String(e.message||e);
+   notify("Não foi possível actualizar a página: "+msg+(msg.includes("403")?" — o Token precisa de permissão de escrita no repositório apsanlda1-ctrl/APSAN-LDA.":msg.includes("409")?" — o ficheiro foi alterado entretanto; actualize a lista e tente novamente.":""),"error");
+   btn.disabled=false;btn.textContent="Tentar guardar novamente";
+  }
+  return;
+ }
  if(!data.title){notify("Indica um título antes de guardar.","error");return;}
  if(tab==="pages"){
   data.slug=slug(data.slug||data.title);
   if(!data.body){notify("Escreve o conteúdo da página antes de guardar.","error");return;}
-  const duplicate=(items.pages||[]).find(x=>x.slug===data.slug&&(!editing||x._filename!==editing._filename));
+  const duplicate=(items.pages||[]).find(x=>!x._siteFile&&x.slug===data.slug&&(!editing||x._filename!==editing._filename));
   if(duplicate){notify("Já existe uma página com este endereço. Escolhe outro slug.","error");return;}
  }
  if(tab==="videos"&&!youtubeId(data.url)){notify("Insere um link válido de um vídeo público do YouTube.","error");return;}
