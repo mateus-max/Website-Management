@@ -15,7 +15,7 @@ Painel administrativo próprio da APSAN, LDA, com acesso direto e sem ecrã de l
 - Atualizar a lista de conteúdos a partir do repositório.
 
 ## Acesso e gravação
-O painel não exige login para ser aberto ou consultado. Para gravar conteúdos CMS e editar o código das páginas reais do website, são necessárias autorizações de escrita.
+O painel não exige login para ser aberto ou consultado. Para gravar conteúdos CMS e aplicar alterações visuais às páginas reais do website, são necessárias autorizações de escrita.
 
 Em **Definições de publicação**, configure dois tokens independentes: um com permissão Contents: Read and write no repositório `mateus-max/Website-Management` e outro com a mesma permissão no repositório `apsanlda1-ctrl/APSAN-LDA`. Cada token fica apenas no `sessionStorage` da sessão atual do navegador. Não são colocados no código nem enviados ao website. Esta separação permite usar tokens Fine-grained pertencentes a cada proprietário de repositório.
 
@@ -69,6 +69,6 @@ A interface já permite iniciar OAuth, listar pastas e mensagens, pesquisar, abr
 
 ## Gestão das páginas existentes do website
 
-A secção **Páginas do website** lê os ficheiros HTML reais do repositório `apsanlda1-ctrl/APSAN-LDA` e apresenta-os no painel para consulta e edição. Inclui a página inicial (`index.html`), Publicações (`publicacoes.html` e `publicacoes/index.html`), Produtos e serviços (`produtos.html` e `produtos/index.html`), Vídeos (`videos.html`) e Canal (`canal/index.html`).
+A secção **Páginas do website** lê as páginas reais do repositório `apsanlda1-ctrl/APSAN-LDA` e apresenta-as num editor visual. Inclui a página inicial (`index.html`), Publicações (`publicacoes.html` e `publicacoes/index.html`), Produtos e serviços (`produtos.html` e `produtos/index.html`), Vídeos (`videos.html`) e Canal (`canal/index.html`).
 
-O botão **Editar** abre o HTML original do ficheiro seleccionado. **Guardar e aplicar alterações** actualiza esse mesmo ficheiro no repositório oficial, preservando o URL da página. Para esta operação é obrigatório configurar o token específico de `apsanlda1-ctrl/APSAN-LDA` em Definições de publicação. A edição do HTML é uma edição de código-fonte, não um construtor visual de blocos.
+O botão **Editar** abre uma pré-visualização da própria página. O administrador pode activar **Editar textos** e alterar directamente os textos visíveis, incluindo cabeçalho, secções e rodapé; pode seleccionar imagens para as substituir por um endereço público ou por uma imagem da Biblioteca de Multimédia; e pode pré-visualizar antes de guardar. O botão **Guardar e aplicar alterações** actualiza o ficheiro original no repositório oficial, mantendo o URL da página e preservando os estilos e scripts existentes. O editor não apresenta nem exige a edição de código HTML. Para publicar é obrigatório configurar o token específico de `apsanlda1-ctrl/APSAN-LDA` em Definições de publicação.
