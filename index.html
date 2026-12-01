@@ -1202,7 +1202,7 @@ function renderPages(arr){
  $("newPageBtn").onclick=()=>form({title:"",slug:"",summary:"",body:"",published:true,_newPage:true});
  $("view").querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>{const t=PAGE_TEMPLATES.find(x=>x.key===b.dataset.template);if(t)form({title:t.title,slug:t.slug,summary:t.summary,body:t.body,published:true,_newPage:true});});
  let pageView="list";
- const apply=()=>{const q=$("filter").value.toLowerCase(),st=$("catalogStatus").value,sort=$("pagesSort").value;let filtered=arr.filter(x=>(!q||[x.title,x.slug,x.summary,x.body].join(" ").toLowerCase().includes(q))&&(st==="all"||(st==="published"&&(x.published===true||String(x.published)==="true"))||(st==="draft"&&!(x.published===true||String(x.published)==="true"))));if(sort==="az")filtered.sort((a,b)=>(a.title||"").localeCompare(b.title||""));if(sort==="za")filtered.sort((a,b)=>(b.title||"").localeCompare(a.title||""));drawPagesList(filtered,pageView);};
+ const apply=()=>{const q=$("filter").value.toLowerCase(),st=$("catalogStatus").value,sort=$("pagesSort").value;let filtered=arr.filter(x=>(!q||[x.title,x.slug,x.summary,x._filename,x._siteFile?"":x.body].join(" ").toLowerCase().includes(q))&&(st==="all"||(st==="published"&&(x.published===true||String(x.published)==="true"))||(st==="draft"&&!(x.published===true||String(x.published)==="true"))));if(sort==="az")filtered.sort((a,b)=>(a.title||"").localeCompare(b.title||""));if(sort==="za")filtered.sort((a,b)=>(b.title||"").localeCompare(a.title||""));drawPagesList(filtered,pageView);};
  $("filter").oninput=apply;$("catalogStatus").onchange=apply;$("pagesSort").onchange=apply;
  $("view").querySelectorAll("[data-page-view]").forEach(b=>b.onclick=()=>{pageView=b.dataset.pageView;$("view").querySelectorAll("[data-page-view]").forEach(x=>x.classList.toggle("active",x===b));apply();});
  apply();
@@ -1329,7 +1329,7 @@ async function uploadSelectedImage(){
 }
 async function save(){
  if(editing&&editing._siteFile){if(!siteToken){const supplied=window.prompt("Para editar a página oficial, cole um Token GitHub com permissão Contents: Read and write no repositório apsanlda1-ctrl/APSAN-LDA. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Edição cancelada: falta a autorização do repositório do website.","error");return;}siteToken=supplied.trim();sessionStorage.setItem("apsan_site_gh_token",siteToken);}}else if(!token){const supplied=window.prompt("Para guardar páginas CMS, cole um Token GitHub com permissão Contents: Read and write no repositório mateus-max/Website-Management. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
- const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published")data[k]=el.checked;else if(el)data[k]=el.value.trim();});
+ const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published"){if(el)data[k]=el.checked;}else if(el)data[k]=el.value.trim();});
  if(editing&&editing._siteFile){
   if(!data.body){notify("O código HTML não pode ficar vazio.","error");return;}
   const btn=$("saveBtn");btn.disabled=true;btn.textContent="A aplicar no website…";
