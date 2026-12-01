@@ -1088,6 +1088,17 @@ body.admin-section-open .aps-appointments{max-width:none!important}
 const OWNER="mateus-max",REPO="Website-Management",BRANCH="main";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
 const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/";
+const SITE_OWNER="apsanlda1-ctrl",SITE_REPO="APSAN-LDA",SITE_BRANCH="main";
+const SITE_API="https://api.github.com/repos/"+SITE_OWNER+"/"+SITE_REPO+"/contents/";
+const SITE_PAGE_DEFS=[
+ {path:"index.html",title:"Página inicial",slug:"/",summary:"Página principal e secções institucionais da APSAN."},
+ {path:"publicacoes.html",title:"Publicações",slug:"/publicacoes.html",summary:"Notícias e publicações."},
+ {path:"publicacoes/index.html",title:"Publicações (endereço alternativo)",slug:"/publicacoes/",summary:"Endereço alternativo de publicações."},
+ {path:"produtos.html",title:"Produtos e serviços",slug:"/produtos.html",summary:"Produtos e serviços."},
+ {path:"produtos/index.html",title:"Produtos e serviços (endereço alternativo)",slug:"/produtos/",summary:"Endereço alternativo de produtos e serviços."},
+ {path:"videos.html",title:"Vídeos",slug:"/videos.html",summary:"Página de vídeos."},
+ {path:"canal/index.html",title:"Canal APSAN",slug:"/canal/",summary:"Canal de vídeos da APSAN."}
+];
 const TYPES={
  services:{label:"Serviços",folder:"content/services",fields:["title","category","summary","details","icon","price","image","published"]},
  posts:{label:"Publicações",folder:"content/posts",fields:["title","date","category","excerpt","coverImage","body","published"]},
@@ -1118,6 +1129,24 @@ async function api(path,opts={}){
  if(!r.ok)throw new Error(data.message||("GitHub respondeu "+r.status));
  return data;
 }
+async function apiSite(path,opts={}){
+ const safePath=path.split("/").map(encodeURIComponent).join("/");
+ const r=await fetch(SITE_API+safePath,{...opts,headers:{...headers(),...(opts.headers||{})}});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(data.message||("GitHub APSAN-LDA respondeu "+r.status));
+ return data;
+}
+async function loadSitePages(){
+ const results=await Promise.all(SITE_PAGE_DEFS.map(async def=>{
+  try{
+   const meta=await apiSite(def.path+"?ref="+SITE_BRANCH);
+   const raw=await fetch(meta.download_url+"?v="+Date.now(),{cache:"no-store"});
+   if(!raw.ok)throw new Error("Não foi possível ler "+def.path);
+   return {...def,body:await raw.text(),published:true,_filename:def.path,_sha:meta.sha,_type:"site-page",_siteFile:true,_url:"https://apsanlda.com"+(def.slug==="/"?"":def.slug)};
+  }catch(e){console.warn("[APSAN pages] "+def.path,e);return null;}
+ }));
+ return results.filter(Boolean);
+}
 async function load(){
  $("connectionBadge").textContent="A consultar repositório…";
  try{
@@ -1129,6 +1158,7 @@ async function load(){
    return [type,docs];
   }));
   items=Object.fromEntries(all);
+  items.pages=[...(items.pages||[]),...await loadSitePages()];
   $("countServices").textContent=items.services.length;$("countPosts").textContent=items.posts.length;$("countVideos").textContent=items.videos.length;
   const metricPosts=$("metricPosts"),metricVideos=$("metricVideos");
   if(metricPosts)metricPosts.textContent=counts.posts;
@@ -1288,7 +1318,7 @@ async function uploadSelectedImage(){
  return "uploads/"+filename;
 }
 async function save(){
- if(!token){const supplied=window.prompt("Para publicar no site oficial, cole o Token GitHub com permissão de escrita no repositório mateus-max/Website-Management. O token será guardado apenas nesta sessão do navegador.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário e não foi perdido.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
+ if(!token){const supplied=window.prompt("Para guardar conteúdos e editar as páginas reais do website, cole um Token GitHub com permissão Contents: Read and write nos dois repositórios: mateus-max/Website-Management e apsanlda1-ctrl/APSAN-LDA. O token será guardado apenas nesta sessão do navegador.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário e não foi perdido.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
  const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published")data[k]=el.checked;else if(el)data[k]=el.value.trim();});
  if(!data.title){notify("Indica um título antes de guardar.","error");return;}
  if(tab==="pages"){
