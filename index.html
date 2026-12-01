@@ -897,6 +897,56 @@ body.admin-section-open .aps-appointments{max-width:none!important}
 #view .aps-readmore-toggle[hidden]{display:none!important}
 @media(max-width:600px){#view .aps-readmore-text{-webkit-line-clamp:3!important;line-clamp:3!important}#view .aps-readmore-text.aps-readmore-expanded{-webkit-line-clamp:unset!important;line-clamp:unset!important}}
 
+
+/* APSAN Pages Manager — list/grid editor workspace */
+.pages-manager{max-width:none!important;width:100%!important;margin:0 auto 28px!important}
+.pages-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:8px 0 20px}
+.pages-hero-title{display:flex;align-items:center;gap:16px}
+.pages-hero-icon{width:66px;height:66px;border-radius:16px;background:linear-gradient(145deg,#0786e5,#064a9b);color:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 8px 20px #0758a52b}
+.pages-hero h2{font-size:28px;color:#0b3265;margin:3px 0 4px}
+.pages-hero p{color:#71839b;margin:0}
+.pages-hero-actions{display:flex;align-items:center;gap:12px}
+.pages-stats-four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.pages-toolbar-modern{display:grid!important;grid-template-columns:minmax(220px,1.4fr) minmax(150px,.8fr) minmax(180px,.8fr) auto!important;gap:12px!important}
+.pages-toolbar-modern input,.pages-toolbar-modern select{min-width:0;width:100%;height:48px;border:1px solid #d8e3f0;border-radius:12px;background:#fff;padding:0 14px;color:#24466f;font:inherit}
+.pages-view-switch{display:flex;border:1px solid #d8e3f0;border-radius:12px;overflow:hidden;background:#fff}
+.pages-view-switch button{min-width:44px;border:0;background:#fff;color:#24466f;font-size:20px;cursor:pointer}
+.pages-view-switch button.active{background:#086bd1;color:#fff}
+.pages-list-heading{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;color:#103765;font-weight:800}
+#pagesResultCount{font-size:12px;color:#71839b;font-weight:500}
+.pages-table-wrap{background:#fff;border:1px solid #dce6f2;border-radius:15px;overflow:auto;box-shadow:0 5px 18px #0b2d5508}
+.pages-table{width:100%;border-collapse:collapse;min-width:850px}
+.pages-table thead{background:#082f66;color:#fff}
+.pages-table th{padding:13px 14px;text-align:left;font-size:12px;font-weight:800;white-space:nowrap}
+.pages-table td{padding:11px 14px;border-bottom:1px solid #e6edf5;color:#18395f;vertical-align:middle}
+.pages-table tbody tr:last-child td{border-bottom:0}
+.pages-table tbody tr:hover{background:#f7faff}
+.pages-number{font-weight:800;color:#315477!important;width:40px}
+.pages-title-cell{display:flex;align-items:center;gap:12px;min-width:210px}
+.pages-page-thumb{width:58px;height:46px;flex:0 0 58px;border-radius:9px;display:grid;place-items:center;background:#eaf3ff;color:#0878e8;font-size:23px}
+.pages-title-cell strong{display:block;color:#0c2f60;font-size:13px}
+.pages-title-cell small{display:block;color:#71839b;font-size:11px;margin-top:3px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pages-slug-chip{display:inline-block;padding:7px 10px;border-radius:9px;background:#edf4fd;color:#0752a1;font-size:12px}
+.pages-status{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:800}
+.pages-status.published{background:#dcf7e7;color:#08783e}
+.pages-status.draft{background:#fff1d5;color:#a65a00}
+.pages-row-actions{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pages-row-actions .btn{padding:8px 11px!important;min-height:34px;font-size:11px!important}
+.pages-icon-action{min-width:34px;padding:7px!important}
+.pages-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pages-card{background:#fff;border:1px solid #dce6f2;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #0b2d5508}
+.pages-card-preview{height:100px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf3ff,#f8fbff);color:#0878e8;font-size:36px}
+.pages-card-content{padding:15px}
+.pages-card-content h3{margin:9px 0 5px;color:#0c2f60;font-size:16px}
+.pages-card-content code{font-size:11px;color:#0752a1}
+.pages-card-content p{font-size:12px;color:#71839b;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pages-card-content .pages-row-actions{flex-wrap:wrap;margin-top:12px}
+.pages-empty-compact{margin-top:20px}
+.pages-no-results{padding:30px;text-align:center;background:#fff;border:1px solid #dce6f2;border-radius:15px;color:#173b67}
+.pages-no-results p{color:#71839b}
+@media(max-width:1000px){.pages-stats-four{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pages-toolbar-modern{grid-template-columns:1fr 1fr!important}.pages-view-switch{min-height:46px}.pages-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.pages-hero{align-items:flex-start;flex-direction:column}.pages-hero-title{align-items:flex-start}.pages-hero-icon{width:48px;height:48px;font-size:24px}.pages-hero h2{font-size:21px}.pages-hero-actions{width:100%;flex-wrap:wrap}.pages-hero-actions .btn{flex:1}.pages-stats-four{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pages-toolbar-modern{grid-template-columns:1fr!important}.pages-card-grid{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <div id="apsanLogin">
@@ -1116,16 +1166,29 @@ function renderPages(arr){
  const published=arr.filter(x=>x.published===true||String(x.published)==="true").length,drafts=arr.length-published;
  $("homeScreen").hidden=true;$("workspace").hidden=false;$("workspaceLabel").textContent="Páginas do website";
  const templates=PAGE_TEMPLATES.map(t=>'<article class="pages-template"><div class="pages-template-top"><div class="pages-template-icon">'+t.icon+'</div><div><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div></div><button type="button" data-template="'+t.key+'">＋ Criar página <span style="float:right">→</span></button></article>').join("");
- const cards=arr.length?'<div class="pages-list-heading"><span>Páginas existentes</span><span style="font-size:12px;color:#71839b;font-weight:500">'+arr.length+' registo(s)</span></div><div id="list"></div>':'';
- $("view").innerHTML='<div class="pages-workspace"><div class="pages-hero"><div><span class="pages-kicker">APSAN · GESTÃO DE CONTEÚDOS</span><h2>▧ Páginas do website</h2><p>Organize e publique as páginas institucionais da APSAN.</p></div><button class="btn primary" id="newPageBtn">＋ Criar página</button></div><div class="pages-stats"><div class="pages-stat"><div class="pages-stat-icon">▱</div><div><small>Total de páginas</small><strong>'+arr.length+'</strong></div></div><div class="pages-stat"><div class="pages-stat-icon">✓</div><div><small>Publicadas</small><strong>'+published+'</strong></div></div><div class="pages-stat"><div class="pages-stat-icon">▯</div><div><small>Rascunhos</small><strong>'+drafts+'</strong></div></div></div><div class="pages-toolbar"><input id="filter" placeholder="⌕  Pesquisar páginas..." aria-label="Pesquisar páginas"><select id="catalogStatus"><option value="all">Todas as páginas</option><option value="published">Publicadas</option><option value="draft">Rascunhos</option></select><button class="btn soft" id="reloadList" title="Actualizar">↻</button></div>'+cards+'<section class="pages-empty"><div class="pages-empty-intro"><div class="pages-empty-art">▤</div><h3>'+(arr.length?"Crie novas páginas para o seu website":"Comece a construir o seu website")+'</h3><p>Crie páginas essenciais para apresentar a APSAN, os seus serviços e formas de contacto.</p></div><div class="pages-template-heading">▱ &nbsp; Sugestões de páginas (modelos)</div><div class="pages-template-grid">'+templates+'</div></section></div>';
+ $("view").innerHTML='<div class="pages-workspace pages-manager"><div class="pages-hero"><div class="pages-hero-title"><span class="pages-hero-icon">▣</span><div><span class="pages-kicker">APSAN · GESTÃO DE CONTEÚDOS</span><h2>Páginas do website</h2><p>Gerir, editar e criar páginas do website da APSAN, LDA.</p></div></div><div class="pages-hero-actions"><a class="btn soft" href="https://apsanlda.com/" target="_blank" rel="noopener">◉ Ver website</a><button class="btn primary" id="newPageBtn">＋ Criar nova página</button></div></div><div class="pages-stats pages-stats-four"><div class="pages-stat"><div class="pages-stat-icon">▱</div><div><small>Total de páginas</small><strong>'+arr.length+'</strong></div></div><div class="pages-stat"><div class="pages-stat-icon">✓</div><div><small>Publicadas</small><strong>'+published+'</strong></div></div><div class="pages-stat"><div class="pages-stat-icon">✎</div><div><small>Rascunhos</small><strong>'+drafts+'</strong></div></div><div class="pages-stat"><div class="pages-stat-icon">◉</div><div><small>Inactivas</small><strong>0</strong></div></div></div><div class="pages-toolbar pages-toolbar-modern"><input id="filter" placeholder="⌕  Pesquisar página por título, slug ou conteúdo..." aria-label="Pesquisar páginas"><select id="catalogStatus"><option value="all">Todas as páginas</option><option value="published">Publicadas</option><option value="draft">Rascunhos</option></select><select id="pagesSort"><option value="recent">Ordenar: Mais recentes</option><option value="az">Ordenar: A–Z</option><option value="za">Ordenar: Z–A</option></select><div class="pages-view-switch"><button type="button" class="active" data-page-view="list" title="Vista em lista">☷</button><button type="button" data-page-view="grid" title="Vista em grelha">▦</button></div></div><div class="pages-list-heading"><span>Páginas existentes</span><span id="pagesResultCount">'+arr.length+' página(s)</span></div><div id="pagesTableHost"></div>'+(arr.length?'':'<section class="pages-empty pages-empty-compact"><div class="pages-empty-intro"><div class="pages-empty-art">▤</div><h3>Ainda não existem páginas geridas neste painel</h3><p>As páginas do website que não estejam registadas em <code>content/pages</code> não podem ser editadas por este módulo. Pode criar a primeira página ou importar os conteúdos para o gestor.</p></div><div class="pages-template-heading">▱ &nbsp; Sugestões de páginas (modelos)</div><div class="pages-template-grid">'+templates+'</div></section>')+'</div>';
  $("newPageBtn").onclick=()=>form({title:"",slug:"",summary:"",body:"",published:true,_newPage:true});
  $("view").querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>{const t=PAGE_TEMPLATES.find(x=>x.key===b.dataset.template);if(t)form({title:t.title,slug:t.slug,summary:t.summary,body:t.body,published:true,_newPage:true});});
- $("reloadList").onclick=load;
- const apply=()=>{const q=$("filter").value.toLowerCase(),st=$("catalogStatus").value;const filtered=arr.filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&(st==="all"||(st==="published"&&(x.published===true||String(x.published)==="true"))||(st==="draft"&&!(x.published===true||String(x.published)==="true"))));drawList(filtered);};
- $("filter").oninput=apply;$("catalogStatus").onchange=apply;
- if(arr.length)drawList(arr);
+ let pageView="list";
+ const apply=()=>{const q=$("filter").value.toLowerCase(),st=$("catalogStatus").value,sort=$("pagesSort").value;let filtered=arr.filter(x=>(!q||[x.title,x.slug,x.summary,x.body].join(" ").toLowerCase().includes(q))&&(st==="all"||(st==="published"&&(x.published===true||String(x.published)==="true"))||(st==="draft"&&!(x.published===true||String(x.published)==="true"))));if(sort==="az")filtered.sort((a,b)=>(a.title||"").localeCompare(b.title||""));if(sort==="za")filtered.sort((a,b)=>(b.title||"").localeCompare(a.title||""));drawPagesList(filtered,pageView);};
+ $("filter").oninput=apply;$("catalogStatus").onchange=apply;$("pagesSort").onchange=apply;
+ $("view").querySelectorAll("[data-page-view]").forEach(b=>b.onclick=()=>{pageView=b.dataset.pageView;$("view").querySelectorAll("[data-page-view]").forEach(x=>x.classList.toggle("active",x===b));apply();});
+ apply();
 }
-
+function drawPagesList(arr,viewMode){
+ const host=$("pagesTableHost");if(!host)return;
+ $("pagesResultCount").textContent=arr.length+" página(s)";
+ if(!arr.length){host.innerHTML='<div class="pages-no-results"><strong>Não foram encontradas páginas</strong><p>Altere a pesquisa ou o filtro para ver outros resultados.</p></div>';return;}
+ if(viewMode==="grid"){
+  host.innerHTML='<div class="pages-card-grid">'+arr.map(x=>{const index=(items.pages||[]).indexOf(x),pub=x.published===true||String(x.published)==="true";return '<article class="pages-card"><div class="pages-card-preview">▣</div><div class="pages-card-content"><span class="pages-status '+(pub?"published":"draft")+'">'+(pub?"● Publicada":"● Rascunho")+'</span><h3>'+esc(x.title||"Sem título")+'</h3><code> /?page='+esc(x.slug||"")+'</code><p>'+esc(x.summary||"Sem descrição disponível.")+'</p><div class="pages-row-actions"><button class="btn soft" data-page-preview="'+index+'">◉ Ver</button><button class="btn primary" data-page-edit="'+index+'">✎ Editar</button><button class="btn soft" data-page-duplicate="'+index+'">⧉</button><button class="btn danger" data-page-delete="'+index+'">Eliminar</button></div></div></article>';}).join("")+'</div>';
+ }else{
+  host.innerHTML='<div class="pages-table-wrap"><table class="pages-table"><thead><tr><th>#</th><th>Página (Título)</th><th>URL (Slug)</th><th>Estado</th><th>Acções</th></tr></thead><tbody>'+arr.map(x=>{const index=(items.pages||[]).indexOf(x),pub=x.published===true||String(x.published)==="true";return '<tr><td class="pages-number">'+(index+1)+'</td><td><div class="pages-title-cell"><span class="pages-page-thumb">▣</span><span><strong>'+esc(x.title||"Sem título")+'</strong><small>'+esc(x.summary||"Página institucional")+'</small></span></div></td><td><code class="pages-slug-chip">/'+esc(x.slug||"")+'</code></td><td><span class="pages-status '+(pub?"published":"draft")+'">'+(pub?"✓ Publicada":"✎ Rascunho")+'</span></td><td><div class="pages-row-actions"><button class="btn soft" data-page-preview="'+index+'">◉ Ver</button><button class="btn primary" data-page-edit="'+index+'">✎ Editar</button><button class="btn soft pages-icon-action" data-page-duplicate="'+index+'" title="Duplicar">▢</button><button class="btn danger pages-icon-action" data-page-delete="'+index+'" title="Eliminar">⌫</button></div></td></tr>';}).join("")+'</tbody></table></div>';
+ }
+ host.querySelectorAll("[data-page-edit]").forEach(b=>b.onclick=()=>form((items.pages||[])[+b.dataset.pageEdit]));
+ host.querySelectorAll("[data-page-delete]").forEach(b=>b.onclick=()=>removeItem((items.pages||[])[+b.dataset.pageDelete]));
+ host.querySelectorAll("[data-page-preview]").forEach(b=>b.onclick=()=>{const p=(items.pages||[])[+b.dataset.pagePreview];if(p&&p.slug)window.open("https://apsanlda.com/?page="+encodeURIComponent(p.slug),"_blank","noopener");else notify("Esta página ainda não tem um endereço de pré-visualização.","warn");});
+ host.querySelectorAll("[data-page-duplicate]").forEach(b=>b.onclick=()=>{const p=(items.pages||[])[+b.dataset.pageDuplicate];if(!p)return;const copy={...p,title:(p.title||"Página")+" (cópia)",slug:slug((p.slug||"pagina")+"-copia"),published:false};delete copy._filename;delete copy._sha;delete copy._type;form(copy);});
+}
 function drawList(arr){
  const host=$("list");if(!host)return;
  if(!arr.length){host.innerHTML='<div class="catalog-empty"><strong>Não foram encontrados conteúdos</strong><p>Experimente alterar a pesquisa ou o filtro. Se esta secção estiver vazia, pode adicionar o primeiro registo.</p><button class="btn primary" id="emptyNew">＋ Novo conteúdo</button></div>';const b=$("emptyNew");if(b)b.onclick=()=>form();return;}
