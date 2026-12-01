@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "APSAN Management",
+  "short_name": "APSAN",
+  "description": "Gestão do website oficial da APSAN, LDA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#082b5b",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/apsan-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
