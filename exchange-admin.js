@@ -1,6 +1,6 @@
 import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getDatabase, ref, get, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBe28uhKKzOycocioX0YyyUZ0jmODDAnCM",
@@ -77,7 +77,6 @@ async function saveRates() {
     const now = Date.now();
     const payload = { nadToKz, kzToNad, updatedAt: now, updatedBy: user.email, currencyBase: "NAD/AOA" };
     await set(ref(db, "apsanExchangeRates/current"), payload);
-    await set(push(ref(db, "apsanExchangeRates/history")), payload);
     renderRates(payload);
     $("exchangeStatus").textContent = "Câmbio guardado com sucesso. O website oficial será actualizado em tempo real.";
   } catch (error) {
