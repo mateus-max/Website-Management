@@ -1141,7 +1141,10 @@ async function apiSite(path,opts={}){
 async function loadSitePages(){
  const results=await Promise.all(SITE_PAGE_DEFS.map(async def=>{
   try{
-   const meta=await apiSite(def.path+"?ref="+SITE_BRANCH);
+   const safePath=def.path.split("/").map(encodeURIComponent).join("/");
+   const metaResponse=await fetch(SITE_API+safePath+"?ref="+SITE_BRANCH,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});
+   if(!metaResponse.ok)throw new Error("GitHub respondeu "+metaResponse.status+" ao ler "+def.path);
+   const meta=await metaResponse.json();
    const raw=await fetch(meta.download_url+"?v="+Date.now(),{cache:"no-store"});
    if(!raw.ok)throw new Error("Não foi possível ler "+def.path);
    return {...def,body:await raw.text(),published:true,_filename:def.path,_sha:meta.sha,_type:"site-page",_siteFile:true,_url:"https://apsanlda.com"+(def.slug==="/"?"":def.slug)};
