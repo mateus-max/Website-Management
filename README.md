@@ -15,9 +15,9 @@ Painel administrativo próprio da APSAN, LDA, com acesso direto e sem ecrã de l
 - Atualizar a lista de conteúdos a partir do repositório.
 
 ## Acesso e gravação
-O painel não exige login para ser aberto ou consultado. Para gravar, editar, carregar imagens ou eliminar ficheiros no GitHub, é necessária uma autorização de escrita.
+O painel não exige login para ser aberto ou consultado. Para gravar conteúdos CMS e editar o código das páginas reais do website, são necessárias autorizações de escrita.
 
-A autorização é fornecida em **Definições de publicação** e fica apenas no `sessionStorage` da sessão atual do navegador. Não é colocada no código nem enviada ao site oficial. Use um Fine-grained Personal Access Token limitado ao repositório `mateus-max/Website-Management`, com permissões de Contents: Read and write.
+Em **Definições de publicação**, configure dois tokens independentes: um com permissão Contents: Read and write no repositório `mateus-max/Website-Management` e outro com a mesma permissão no repositório `apsanlda1-ctrl/APSAN-LDA`. Cada token fica apenas no `sessionStorage` da sessão atual do navegador. Não são colocados no código nem enviados ao website. Esta separação permite usar tokens Fine-grained pertencentes a cada proprietário de repositório.
 
 **Atenção:** como o painel é de acesso direto, qualquer pessoa pode abrir a interface. Não introduza nem deixe ativa a autorização de publicação num dispositivo partilhado ou não confiável.
 
@@ -66,3 +66,9 @@ Esta integração não fica activa apenas com o GitHub Pages. É necessário pub
 
 A interface já permite iniciar OAuth, listar pastas e mensagens, pesquisar, abrir conteúdo, marcar mensagens como lidas, compor, enviar e responder mensagens. O suporte a anexos, rascunhos, etiquetas, marcar como não lida e mover mensagens ainda exige implementação/teste adicional dos respectivos endpoints e payloads Zoho. O Worker e a interface ainda precisam de configuração e validação com uma conta Zoho real antes de serem considerados operacionais.
 \n## Acesso ao Zoho Mail\n\nO painel disponibiliza a secção **E-mail corporativo**, que tenta apresentar `https://mail.zoho.com` num quadro incorporado (iframe). Não utiliza OAuth, tokens, Cloudflare Worker ou backend adicional.\n\n**Nota:** a incorporação depende das políticas de segurança do próprio Zoho Mail e do navegador. Se o Zoho bloquear a apresentação dentro do painel, utilize o botão **Abrir Zoho Mail numa nova aba**. O painel não consegue contornar essa restrição.\n
+
+## Gestão das páginas existentes do website
+
+A secção **Páginas do website** lê os ficheiros HTML reais do repositório `apsanlda1-ctrl/APSAN-LDA` e apresenta-os no painel para consulta e edição. Inclui a página inicial (`index.html`), Publicações (`publicacoes.html` e `publicacoes/index.html`), Produtos e serviços (`produtos.html` e `produtos/index.html`), Vídeos (`videos.html`) e Canal (`canal/index.html`).
+
+O botão **Editar** abre o HTML original do ficheiro seleccionado. **Guardar e aplicar alterações** actualiza esse mesmo ficheiro no repositório oficial, preservando o URL da página. Para esta operação é obrigatório configurar o token específico de `apsanlda1-ctrl/APSAN-LDA` em Definições de publicação. A edição do HTML é uma edição de código-fonte, não um construtor visual de blocos.
