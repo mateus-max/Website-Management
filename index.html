@@ -58,16 +58,48 @@ input,textarea,select{width:100%;border:1px solid #d6e0ea;border-radius:10px;pad
 .token-box{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:18px}.token-box summary{font-weight:750;color:#344b65;font-size:13px;cursor:pointer}.token-row{display:flex;gap:9px;margin-top:12px}.token-row input{flex:1}.footer{text-align:center;color:#8b98a8;font-size:11px;padding:22px}.uploadbox{border:1px dashed #b9c9d9;border-radius:12px;padding:13px;background:#f8fbfe;margin:0 0 15px}.uploadbox input{padding:8px;background:#fff}.previewbox{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:14px;background:#fbfdff}.previewbox img{max-width:100%;max-height:240px;object-fit:contain;border-radius:9px;display:block;margin:10px auto}.preview-post h2{color:var(--navy);margin:8px 0}.preview-post p{line-height:1.65;white-space:pre-wrap}.preview-video{position:relative;padding-top:56.25%;margin-top:12px;background:#071d3b;border-radius:10px;overflow:hidden}.preview-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.editor-tools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.editor-tools button{border:1px solid var(--line);background:#f4f7fa;border-radius:7px;padding:6px 9px;font-size:12px}.field textarea.editor{min-height:190px}.top .btn.soft{background:#ffffff;color:#153a5e}.help-line{font-size:11px;color:#6f8297;margin:6px 0 0}
 @media(max-width:760px){.top{align-items:flex-start}.status{display:none}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.navbtn{width:auto;white-space:nowrap;margin:0;padding:10px}.navbtn .ico{width:auto}.side-note{display:none}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.intro{align-items:flex-start;flex-direction:column}.item{gap:8px}.thumb{width:48px;height:48px;flex-basis:48px}.item-actions{flex-direction:column}.grid2{grid-template-columns:1fr}.token-row{flex-direction:column}}
 
-#apsanLogin{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#061a34,#0c3966);display:flex;align-items:center;justify-content:center;padding:20px}
-#apsanLogin .login-card{width:min(420px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 25px 70px #0005}
-#apsanLogin .login-logo{width:62px;height:62px;border-radius:16px;background:#071d3b;color:#fff;display:grid;place-items:center;font-weight:900;margin:0 auto 18px}
-#apsanLogin h2{text-align:center;color:#071d3b;margin:0 0 7px;font-size:23px}
-#apsanLogin p{text-align:center;color:#718096;font-size:13px;margin:0 0 22px}
-#apsanLogin label{display:block;font-size:12px;font-weight:750;color:#40546b;margin:13px 0 6px}
-#apsanLogin input{width:100%;padding:13px;border:1px solid #d6e0ea;border-radius:10px}
-#apsanLogin button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:#0878c9;color:#fff;font-weight:800}
+/* APSAN Management — Executive Premium login */
+#apsanLogin{position:fixed;inset:0;z-index:99999;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(460px,.98fr);align-items:stretch;overflow:auto;padding:0;background:#061b3d;color:#fff}
+#apsanLogin:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 28% 48%,#0b5cae88 0,transparent 42%),linear-gradient(120deg,#041632 0%,#082d60 58%,#07519a 100%)}
+#apsanLogin .login-showcase{position:relative;z-index:1;min-height:100vh;padding:clamp(34px,5vw,76px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#apsanLogin .login-showcase:before{content:"";position:absolute;width:min(620px,58vw);aspect-ratio:1;right:-10%;top:2%;border-radius:50%;border:1px solid #55c8ff55;box-shadow:0 0 0 32px #3ca9ff0c,0 0 0 70px #3ca9ff09,0 0 100px #00a6ff35;background:radial-gradient(circle at 35% 35%,#1aa9ef44,#061a3b00 65%);pointer-events:none}
+#apsanLogin .login-showcase:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-95px;height:245px;background:linear-gradient(0deg,#0875c5aa,transparent);transform:skewY(-7deg);border-top:1px solid #36baff66;pointer-events:none}
+#apsanLogin .login-brand{position:relative;z-index:2;display:flex;align-items:center;gap:16px;margin-bottom:58px}
+#apsanLogin .login-brand img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:20px;padding:8px;box-shadow:0 12px 32px #0004}
+#apsanLogin .login-brand strong{display:block;font-size:clamp(18px,2vw,25px);letter-spacing:.08em;font-weight:900}
+#apsanLogin .login-brand span{display:block;margin-top:5px;color:#a9d6ff;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#apsanLogin .showcase-copy{position:relative;z-index:2;max-width:680px}
+#apsanLogin .showcase-copy h1{font-size:clamp(42px,5.5vw,76px);line-height:.98;letter-spacing:-.045em;margin:0 0 20px;font-weight:900;color:#fff}
+#apsanLogin .showcase-copy h1 span{display:block;color:#5cc8ff}
+#apsanLogin .showcase-copy .tagline{font-size:clamp(17px,1.8vw,23px);font-weight:700;color:#e4f3ff;margin:0 0 16px}
+#apsanLogin .showcase-copy .description{max-width:510px;color:#c0d9f2;font-size:15px;line-height:1.75;margin:0}
+#apsanLogin .feature-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin-top:36px}
+#apsanLogin .feature{min-height:92px;padding:15px 10px;border:1px solid #8ccfff66;border-radius:15px;background:#ffffff0c;backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;color:#eaf7ff;font-size:11px;font-weight:700;line-height:1.35}
+#apsanLogin .feature b{font-size:23px;color:#68d0ff;font-weight:500}
+#apsanLogin .showcase-foot{position:relative;z-index:2;margin-top:50px;color:#9fc5e8;font-size:11px;letter-spacing:.04em}
+#apsanLogin .login-stage{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,60px);background:linear-gradient(135deg,#ffffff08,#ffffff16);border-left:1px solid #ffffff18}
+#apsanLogin .login-card{width:min(510px,100%);background:linear-gradient(145deg,#fff,#f5f9ff);color:#102b55;border:1px solid #ffffffc9;border-radius:28px;padding:clamp(28px,4vw,52px);box-shadow:0 28px 90px #00112f55}
+#apsanLogin .login-card-head{text-align:center;margin-bottom:30px}
+#apsanLogin .login-logo{width:76px;height:76px;border-radius:21px;object-fit:contain;padding:7px;background:#fff;border:1px solid #e5edf8;box-shadow:0 8px 24px #092d5518;margin:0 auto 20px;display:block}
+#apsanLogin h2{text-align:center;color:#071d4a;margin:0 0 9px;font-size:clamp(25px,2.5vw,32px);letter-spacing:-.035em;font-weight:850}
+#apsanLogin p{text-align:center;color:#647895;font-size:14px;line-height:1.5;margin:0}
+#apsanLogin label{display:block;font-size:12px;font-weight:800;color:#3c5271;margin:18px 0 8px}
+#apsanLogin .login-field{position:relative}
+#apsanLogin .field-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:19px;color:#0c4b91;pointer-events:none}
+#apsanLogin input{width:100%;height:58px;padding:0 16px 0 49px;border:1px solid #d8e3f1;border-radius:16px;background:#fff;color:#102b55;font-size:15px;outline:none;box-shadow:0 3px 9px #0b31500a;transition:border-color .2s,box-shadow .2s}
+#apsanLogin input:focus{border-color:#1685e8;box-shadow:0 0 0 4px #1685e81a}
+#apsanLogin .login-help{display:flex;justify-content:flex-end;margin-top:11px;color:#075ac3;font-size:12px;font-weight:750}
+#apsanLogin .login-submit{width:100%;min-height:62px;margin-top:27px;padding:15px 20px;border:0;border-radius:16px;background:linear-gradient(110deg,#087bd5,#073d9c);color:#fff;font-size:16px;font-weight:850;box-shadow:0 12px 25px #0753ad38;transition:transform .2s,box-shadow .2s}
+#apsanLogin .login-submit:hover{transform:translateY(-2px);box-shadow:0 16px 30px #0753ad4d}
+#apsanLogin .secure-note{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:27px;color:#4e6380;font-size:12px;font-weight:700}
+#apsanLogin .secure-note:before,#apsanLogin .secure-note:after{content:"";height:1px;flex:1;background:#d8e3f1}
 #apsanLogin .login-error{color:#bd3540;font-size:12px;margin-top:12px;text-align:center;min-height:18px}
+#apsanLogin .login-copyright{position:absolute;z-index:3;left:0;right:0;bottom:0;min-height:58px;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#03152fdd;border-top:1px solid #ffffff20;color:#d8e8f8;font-size:11px}
+#apsanLogin .login-copyright span:last-child{color:#9fc5e8}
 #apsanLogout{background:#fff;color:#17395d}
+@media(max-width:900px){#apsanLogin{grid-template-columns:1fr}#apsanLogin .login-showcase{min-height:auto;padding:28px 26px 22px}#apsanLogin .login-brand{margin-bottom:24px}#apsanLogin .login-brand img{width:58px;height:58px}#apsanLogin .showcase-copy h1{font-size:36px}#apsanLogin .showcase-copy .description{font-size:13px}#apsanLogin .feature-grid{margin-top:20px;max-width:100%}#apsanLogin .feature{min-height:70px}#apsanLogin .showcase-foot{display:none}#apsanLogin .login-stage{min-height:auto;padding:22px 18px 92px;border-left:0}#apsanLogin .login-card{max-width:540px}#apsanLogin .login-copyright{position:fixed;font-size:10px;padding:12px 16px}}
+@media(max-width:520px){#apsanLogin .login-showcase{padding:22px 20px 12px}#apsanLogin .login-brand{margin-bottom:18px;gap:11px}#apsanLogin .login-brand img{width:48px;height:48px;border-radius:13px}#apsanLogin .login-brand strong{font-size:16px}#apsanLogin .login-brand span{font-size:9px}#apsanLogin .showcase-copy h1{font-size:31px;margin-bottom:10px}#apsanLogin .showcase-copy .tagline{font-size:14px;margin-bottom:7px}#apsanLogin .showcase-copy .description{font-size:11px;line-height:1.45}#apsanLogin .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}#apsanLogin .feature{min-height:62px;padding:8px 4px;font-size:9px;border-radius:10px;gap:4px}#apsanLogin .feature b{font-size:17px}#apsanLogin .login-stage{padding:16px 14px 86px}#apsanLogin .login-card{padding:25px 21px;border-radius:22px}#apsanLogin .login-card-head{margin-bottom:21px}#apsanLogin .login-logo{width:58px;height:58px;margin-bottom:13px}#apsanLogin h2{font-size:23px}#apsanLogin input{height:54px;font-size:14px}#apsanLogin .login-submit{min-height:55px;font-size:14px;margin-top:21px}#apsanLogin .login-copyright{min-height:58px;gap:6px;font-size:9px;padding:10px 12px}#apsanLogin .login-copyright span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){#apsanLogin *{transition:none!important}}
 
 /* APSAN dashboard refresh */
 :root{--navy:#061d42;--navy2:#0a3470;--blue:#0868e8;--cyan:#28a8f5;--gold:#f4bd22;--ink:#102b55;--muted:#6b7d96;--bg:#f2f6ff;--line:#dce7f6;--green:#10a96b;--purple:#7040df;--orange:#f28a12}
@@ -754,7 +786,43 @@ main.wrap.apsan-app{margin-top:0!important}
 @media(max-width:760px){#view .panel-head{align-items:flex-start}#view .form-wrap{padding:16px 13px;margin:12px 0 25px;border-radius:15px}#view .form-wrap .grid2{grid-template-columns:1fr;gap:0}#view .form-wrap .form-actions{display:grid;grid-template-columns:1fr}#view .form-wrap .form-actions .btn{width:100%}#view .form-wrap textarea.editor{min-height:210px}}
 </style></head>
 <body>
-<div id="apsanLogin"><div class="login-card"><div class="login-logo">APSAN</div><h2>Área administrativa</h2><p>Entre com a sua conta autorizada APSAN.</p><form id="apsanLoginForm"><label for="apsanEmail">E-mail</label><input id="apsanEmail" type="email" autocomplete="username" required value="eduardo.gabriel@apsanlda.com"><label for="apsanPassword">Palavra-passe</label><input id="apsanPassword" type="password" autocomplete="current-password" required><button id="apsanLoginBtn" type="submit">Entrar no painel</button><div class="login-error" id="apsanLoginError"></div></form></div></div>
+<div id="apsanLogin">
+  <section class="login-showcase" aria-label="APSAN Management">
+    <div class="login-brand"><img src="/icons/apsan-icon.svg" alt="APSAN"><div><strong>APSAN, LDA</strong><span>Soluções tecnológicas · Angola — Namíbia</span></div></div>
+    <div class="showcase-copy">
+      <h1>APSAN <span>MANAGEMENT</span></h1>
+      <p class="tagline">Gestão inteligente. Soluções integradas.</p>
+      <p class="description">Uma plataforma centralizada para administrar, monitorar e gerir as operações digitais da APSAN, LDA.</p>
+    </div>
+    <div class="feature-grid" aria-label="Áreas de gestão">
+      <div class="feature"><b>▥</b><span>Gestão<br>Operacional</span></div>
+      <div class="feature"><b>♙</b><span>Recursos<br>Humanos</span></div>
+      <div class="feature"><b>▤</b><span>Documentos<br>e Relatórios</span></div>
+      <div class="feature"><b>⚙</b><span>Serviços<br>e Processos</span></div>
+    </div>
+    <div class="showcase-foot">CONECTANDO PESSOAS, PROCESSOS E OPORTUNIDADES</div>
+  </section>
+  <section class="login-stage">
+    <div class="login-card">
+      <div class="login-card-head">
+        <img class="login-logo" src="/icons/apsan-icon.svg" alt="Símbolo APSAN">
+        <h2>Bem-vindo de volta!</h2>
+        <p>Aceda ao seu ambiente administrativo.</p>
+      </div>
+      <form id="apsanLoginForm">
+        <label for="apsanEmail">E-mail</label>
+        <div class="login-field"><span class="field-icon" aria-hidden="true">✉</span><input id="apsanEmail" type="email" autocomplete="username" required value="eduardo.gabriel@apsanlda.com"></div>
+        <label for="apsanPassword">Palavra-passe</label>
+        <div class="login-field"><span class="field-icon" aria-hidden="true">♙</span><input id="apsanPassword" type="password" autocomplete="current-password" required></div>
+        <div class="login-help">Acesso reservado a utilizadores autorizados</div>
+        <button class="login-submit" id="apsanLoginBtn" type="submit">↪ &nbsp; Entrar na plataforma</button>
+        <div class="login-error" id="apsanLoginError" role="alert" aria-live="polite"></div>
+      </form>
+      <div class="secure-note">♢ &nbsp; Acesso protegido e seguro</div>
+    </div>
+  </section>
+  <footer class="login-copyright"><span>♙ &nbsp; © 2026 APSAN, LDA. Todos os direitos reservados.</span><span>Sistema de Gestão Empresarial — APSAN Management</span></footer>
+</div>
 <header class="top"><div class="brand"><div class="logo">APSAN</div><div><h1>APSAN, LDA</h1><p>WEBSITE MANAGEMENT · Gestão do Website Oficial</p></div></div><div class="top-actions"><button class="top-icon" id="adminNotifications" type="button" aria-label="Notificações" title="Notificações">♧<span class="top-dot"></span></button><button class="top-icon" id="adminProfile" type="button" aria-label="Perfil do administrador" title="Perfil">♙</button><button class="top-icon menu-trigger" id="adminMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" title="Menu">☰</button><button class="btn soft" id="refreshBtn">↻ Actualizar</button><div class="profile-popover" id="adminProfilePopover" hidden><strong>Administrador APSAN</strong><small>eduardo.gabriel@apsanlda.com</small><button type="button" class="btn soft" id="profileLogout">Terminar sessão</button></div></div></header>
 <main class="wrap apsan-app">
  <section class="home-screen" id="homeScreen">
