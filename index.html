@@ -784,6 +784,48 @@ main.wrap.apsan-app{margin-top:0!important}
 #view .editor-tools button{padding:9px 12px;border-radius:9px;background:#eef5fc;color:#174b7c;font-weight:700}
 #view .previewbox{margin-top:20px;border-radius:16px;padding:18px}
 @media(max-width:760px){#view .panel-head{align-items:flex-start}#view .form-wrap{padding:16px 13px;margin:12px 0 25px;border-radius:15px}#view .form-wrap .grid2{grid-template-columns:1fr;gap:0}#view .form-wrap .form-actions{display:grid;grid-template-columns:1fr}#view .form-wrap .form-actions .btn{width:100%}#view .form-wrap textarea.editor{min-height:210px}}
+
+/* APSAN Management — dashboard visual system */
+.top{background:#fff!important;color:#092b5b!important;border-bottom:3px solid #d5ad43!important;box-shadow:0 5px 20px #082b5b12!important;min-height:88px!important;padding:12px 26px!important}
+.brand-logo-img{width:150px;height:62px;object-fit:contain;object-position:left center;margin-right:16px;padding-right:16px;border-right:2px solid #d8b24d}
+.brand h1{color:#092b5b!important;font-size:23px!important;font-weight:900!important}
+.brand p{color:#526782!important;font-size:13px!important}
+.top-icon{background:#eef5fc!important;color:#0a376e!important;border:1px solid #dce7f2!important}
+.top-icon.menu-trigger{background:#0a3974!important;color:#fff!important}
+.profile-popover{background:#fff;color:#17365d;border:1px solid #dce7f2;box-shadow:0 12px 35px #092b5b20}
+body.admin-section-open .side#adminSideMenu{left:0!important;right:auto!important;top:88px!important;bottom:0!important;width:270px!important;height:calc(100dvh - 88px)!important;transform:none!important;border-radius:0!important;box-shadow:8px 0 25px #082b5b18!important;z-index:100!important;padding:18px 14px!important}
+body.admin-section-open .side#adminSideMenu:not(.open){transform:none!important}
+body.admin-section-open .menu-backdrop{display:none!important}
+body.admin-section-open .workspace{margin-left:270px!important;width:calc(100% - 270px)!important;min-height:calc(100vh - 88px)!important;padding:26px clamp(18px,2.2vw,38px) 40px!important;background:linear-gradient(145deg,#f5f9ff 0%,#eaf2ff 100%)!important}
+body.admin-section-open .workspace-top{max-width:none!important;margin:0 auto 24px!important;justify-content:space-between}
+.workspace-breadcrumb{display:flex;align-items:center;gap:12px;color:#6d8099;font-size:14px}
+.workspace-breadcrumb>span:first-child{font-size:20px;color:#092f68}
+.workspace-breadcrumb button{border:0;background:transparent;color:#22517f;font-weight:700;cursor:pointer;padding:5px}
+.workspace-breadcrumb strong{color:#0a2f65;font-weight:850}
+.workspace-menu{display:none!important}
+.drawer-brand{display:flex!important;align-items:center;gap:10px;padding:4px 5px 18px!important;margin-bottom:18px!important;border-bottom:1px solid #ffffff26!important;color:#fff}
+.drawer-brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.drawer-brand>div{display:grid;gap:4px;flex:1}
+.drawer-brand strong{font-size:15px;color:#fff}
+.drawer-brand small{font-size:10px;color:#c1d7f2}
+.drawer-brand>button{display:none!important}
+.side#adminSideMenu .drawer-menu-heading{font-size:10px;letter-spacing:1.7px;color:#91b9e7;font-weight:900;padding:14px 10px 7px}
+.side#adminSideMenu .navbtn{min-height:48px;margin:4px 0;padding:12px 13px!important;border-radius:12px!important;font-size:13px!important}
+.side#adminSideMenu .navbtn.active{background:linear-gradient(100deg,#0784ed,#0756bf)!important;box-shadow:0 7px 18px #0072f540!important;border-left:4px solid #e5b83d!important}
+body.admin-section-open #view{max-width:none!important;width:100%!important}
+body.admin-section-open .aps-appointments{max-width:none!important}
+@media(max-width:760px){
+ .top{min-height:68px!important;padding:9px 12px!important}
+ .brand-logo-img{width:54px;height:45px;margin-right:8px;padding-right:8px}
+ .brand h1{font-size:15px!important}.brand p{font-size:9px!important;max-width:145px}
+ body.admin-section-open .side#adminSideMenu{top:0!important;left:auto!important;right:0!important;width:min(355px,88vw)!important;height:100dvh!important;transform:translateX(105%)!important;border-radius:22px 0 0 22px!important}
+ body.admin-section-open .side#adminSideMenu.open{transform:translateX(0)!important}
+ body.admin-section-open .menu-backdrop.open{display:block!important}
+ body.admin-section-open .workspace{margin-left:0!important;width:100%!important;min-height:calc(100vh - 68px)!important;padding:14px 12px 28px!important}
+ body.admin-section-open .workspace-menu{display:inline-flex!important}
+ .drawer-brand>button{display:grid!important;place-items:center}
+}
+
 </style></head>
 <body>
 <div id="apsanLogin">
@@ -823,7 +865,7 @@ main.wrap.apsan-app{margin-top:0!important}
   </section>
   <footer class="login-copyright"><span>♙ &nbsp; © 2026 APSAN, LDA. Todos os direitos reservados.</span><span>Sistema de Gestão Empresarial — APSAN Management</span></footer>
 </div>
-<header class="top"><div class="brand"><div class="logo">APSAN</div><div><h1>APSAN, LDA</h1><p>WEBSITE MANAGEMENT · Gestão do Website Oficial</p></div></div><div class="top-actions"><button class="top-icon" id="adminNotifications" type="button" aria-label="Notificações" title="Notificações">♧<span class="top-dot"></span></button><button class="top-icon" id="adminProfile" type="button" aria-label="Perfil do administrador" title="Perfil">♙</button><button class="top-icon menu-trigger" id="adminMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" title="Menu">☰</button><button class="btn soft" id="refreshBtn">↻ Actualizar</button><div class="profile-popover" id="adminProfilePopover" hidden><strong>Administrador APSAN</strong><small>eduardo.gabriel@apsanlda.com</small><button type="button" class="btn soft" id="profileLogout">Terminar sessão</button></div></div></header>
+<header class="top"><div class="brand"><img class="brand-logo-img" src="/icons/apsan-icon.svg" alt="APSAN"><div><h1>APSAN, LDA</h1><p>WEBSITE MANAGEMENT · Gestão do Website Oficial</p></div></div><div class="top-actions"><button class="top-icon" id="adminNotifications" type="button" aria-label="Notificações" title="Notificações">♧<span class="top-dot"></span></button><button class="top-icon" id="adminProfile" type="button" aria-label="Perfil do administrador" title="Perfil">♙</button><button class="top-icon menu-trigger" id="adminMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" title="Menu">☰</button><button class="btn soft" id="refreshBtn">↻ Actualizar</button><div class="profile-popover" id="adminProfilePopover" hidden><strong>Administrador APSAN</strong><small>eduardo.gabriel@apsanlda.com</small><button type="button" class="btn soft" id="profileLogout">Terminar sessão</button></div></div></header>
 <main class="wrap apsan-app">
  <section class="home-screen" id="homeScreen">
   <div class="dashboard-shell">
@@ -887,6 +929,7 @@ main.wrap.apsan-app{margin-top:0!important}
  </section>
  <div class="menu-backdrop" id="adminMenuBackdrop"></div>
  <aside class="side" id="adminSideMenu" aria-label="Menu de gestão">
+  <div class="drawer-brand"><img src="/icons/apsan-icon.svg" alt="APSAN"><div><strong>APSAN Management</strong><small>Painel administrativo</small></div><button type="button" id="adminMenuClose" aria-label="Fechar menu">×</button></div>
   <div class="drawer-menu-heading">OPERAÇÕES</div>
   <button class="navbtn" data-tab="home"><span class="ico">⌂</span> Visão geral</button>
   <button class="navbtn" data-tab="appointments"><span class="ico">🩺</span> Agendamentos de consultas</button>
@@ -914,7 +957,7 @@ main.wrap.apsan-app{margin-top:0!important}
   <div class="drawer-footer">APSAN, LDA · Gestão do Website Oficial</div>
  </aside>
  <section class="workspace" id="workspace" hidden>
-  <div class="workspace-top"><button type="button" class="btn soft" id="workspaceBack">← Início</button><div class="workspace-heading"><strong id="workspaceLabel">Gestão</strong><button type="button" class="btn soft" id="workspaceMenu" aria-label="Abrir menu">☰ Menu</button></div></div>
+  <div class="workspace-top"><div class="workspace-breadcrumb"><span>⌂</span><button type="button" id="workspaceBack">Início</button><span>›</span><strong id="workspaceLabel">Gestão</strong></div><button type="button" class="btn soft workspace-menu" id="workspaceMenu" aria-label="Abrir menu">☰ Menu</button></div>
   <div id="notice" class="notice" role="status"></div>
   <div id="view"></div>
  </section>
