@@ -786,6 +786,8 @@ main.wrap.apsan-app{margin-top:0!important}
 @media(max-width:760px){#view .panel-head{align-items:flex-start}#view .form-wrap{padding:16px 13px;margin:12px 0 25px;border-radius:15px}#view .form-wrap .grid2{grid-template-columns:1fr;gap:0}#view .form-wrap .form-actions{display:grid;grid-template-columns:1fr}#view .form-wrap .form-actions .btn{width:100%}#view .form-wrap textarea.editor{min-height:210px}}
 
 /* APSAN Management — dashboard visual system */
+.top-icon.menu-trigger{display:none!important}
+@media(max-width:760px){.top-icon.menu-trigger{display:inline-flex!important}}
 .top{background:#fff!important;color:#092b5b!important;border-bottom:3px solid #d5ad43!important;box-shadow:0 5px 20px #082b5b12!important;min-height:88px!important;padding:12px 26px!important}
 .brand-logo-img{width:150px;height:62px;object-fit:contain;object-position:left center;margin-right:16px;padding-right:16px;border-right:2px solid #d8b24d}
 .brand h1{color:#092b5b!important;font-size:23px!important;font-weight:900!important}
@@ -1218,7 +1220,7 @@ onAuthStateChanged(auth,user=>{if(user&&user.email?.toLowerCase()===allowedEmail
 window.apsanFirebase={auth,db,ref,get,set,push,update,remove,onValue};
 </script>
 <script type="module" src="products-admin.js?v=5"></script>
-<script src="appointments-admin.js?v=7"></script>
+<script src="appointments-admin.js?v=8"></script>
 <script src="service-requests-admin.js?v=7"></script>
 <script src="posts-admin.js?v=2"></script>
 <script src="videos-admin.js?v=5"></script>
