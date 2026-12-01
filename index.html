@@ -828,6 +828,55 @@ body.admin-section-open .aps-appointments{max-width:none!important}
  .drawer-brand>button{display:grid!important;place-items:center}
 }
 
+
+/* APSAN FIX GLOBAL — alinhar todas as secções do menu na área de trabalho */
+@media (min-width:761px){
+ body.admin-section-open main.wrap.apsan-app{
+  display:block!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  max-width:none!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  left:0!important;
+  right:auto!important;
+ }
+ body.admin-section-open .workspace{
+  display:block!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  margin:0 0 0 270px!important;
+  width:calc(100% - 270px)!important;
+  max-width:none!important;
+  min-width:0!important;
+ }
+ body.admin-section-open .workspace-top,
+ body.admin-section-open #view,
+ body.admin-section-open #notice,
+ body.admin-section-open #publishSettings{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+ }
+ body.admin-section-open #view>*{
+  max-width:100%!important;
+ }
+}
+@media (max-width:760px){
+ body.admin-section-open main.wrap.apsan-app{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+ }
+ body.admin-section-open .workspace{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;min-width:0!important;
+ }
+ body.admin-section-open #view{width:100%!important;max-width:none!important}
+}
+
 </style></head>
 <body>
 <div id="apsanLogin">
