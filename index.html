@@ -1074,7 +1074,7 @@ body.admin-section-open .aps-appointments{max-width:none!important}
   <button class="navbtn" data-tab="audit"><span class="ico">◷</span> Histórico de actividades</button>
   <button class="navbtn" data-tab="settings"><span class="ico">⚙</span> Configurações</button>
   <div class="drawer-divider"></div>
-  <details class="token-box" id="publishSettings"><summary>⚙ Definições de publicação</summary><div class="notice warn" style="margin-top:12px">Para publicar conteúdos no GitHub, configure um token com acesso de escrita. O token fica apenas nesta sessão do navegador. Não partilhe o painel com pessoas não autorizadas.</div><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="Token GitHub"><button class="btn soft" id="saveToken">Guardar</button><button class="btn danger" id="clearToken">Limpar</button></div></details>
+  <details class="token-box" id="publishSettings"><summary>⚙ Definições de publicação</summary><div class="notice warn" style="margin-top:12px">Para publicar conteúdos no GitHub, configure um token com acesso de escrita. O token fica apenas nesta sessão do navegador. Não partilhe o painel com pessoas não autorizadas.</div><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="Token · Website Management"><button class="btn soft" id="saveToken">Guardar</button><button class="btn danger" id="clearToken">Limpar</button></div><div class="notice warn" style="margin-top:10px">Para editar as páginas reais do website, configure também um token separado para o repositório APSAN-LDA.</div><div class="token-row"><input id="siteGithubToken" type="password" autocomplete="off" placeholder="Token · Website oficial APSAN-LDA"><button class="btn soft" id="saveSiteToken">Guardar</button><button class="btn danger" id="clearSiteToken">Limpar</button></div></details>
   <div class="drawer-footer">APSAN, LDA · Gestão do Website Oficial</div>
  </aside>
  <section class="workspace" id="workspace" hidden>
@@ -1105,11 +1105,12 @@ const TYPES={
  videos:{label:"Vídeos YouTube",folder:"content/videos",fields:["title","url","description","published"]},
  pages:{label:"Páginas do website",folder:"content/pages",fields:["title","slug","summary","body","published"]}
 };
-let tab=null,items=[],editing=null,token=sessionStorage.getItem("apsan_gh_token")||"";
+let tab=null,items=[],editing=null,token=sessionStorage.getItem("apsan_gh_token")||"",siteToken=sessionStorage.getItem("apsan_site_gh_token")||"";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function notify(msg,type=""){const n=$("notice");if(!n)return;n.textContent=msg;n.className="notice "+type;n.classList.add("notice-visible");clearTimeout(window.apsNoticeTimer);window.apsNoticeTimer=setTimeout(()=>n.classList.remove("notice-visible"),4500);}
 function headers(){const h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};if(token)h.Authorization="Bearer "+token;return h;}
+function siteHeaders(){const h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};if(siteToken)h.Authorization="Bearer "+siteToken;return h;}
 function slug(s){return String(s||"conteudo").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,65)||"conteudo";}
 function yamlValue(v){return JSON.stringify(String(v??""));}
 function makeMarkdown(data,type){
@@ -1132,7 +1133,7 @@ async function api(path,opts={}){
 async function apiSite(path,opts={}){
  const parts=path.split("?");
  const safePath=parts[0].split("/").map(encodeURIComponent).join("/")+(parts[1]?"?"+parts[1]:"");
- const r=await fetch(SITE_API+safePath,{...opts,headers:{...headers(),...(opts.headers||{})}});
+ const r=await fetch(SITE_API+safePath,{...opts,headers:{...siteHeaders(),...(opts.headers||{})}});
  const data=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(data.message||("GitHub APSAN-LDA respondeu "+r.status));
  return data;
@@ -1327,7 +1328,7 @@ async function uploadSelectedImage(){
  return "uploads/"+filename;
 }
 async function save(){
- if(!token){const supplied=window.prompt("Para guardar conteúdos e editar as páginas reais do website, cole um Token GitHub com permissão Contents: Read and write nos dois repositórios: mateus-max/Website-Management e apsanlda1-ctrl/APSAN-LDA. O token será guardado apenas nesta sessão do navegador.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário e não foi perdido.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
+ if(editing&&editing._siteFile){if(!siteToken){const supplied=window.prompt("Para editar a página oficial, cole um Token GitHub com permissão Contents: Read and write no repositório apsanlda1-ctrl/APSAN-LDA. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Edição cancelada: falta a autorização do repositório do website.","error");return;}siteToken=supplied.trim();sessionStorage.setItem("apsan_site_gh_token",siteToken);}}else if(!token){const supplied=window.prompt("Para guardar páginas CMS, cole um Token GitHub com permissão Contents: Read and write no repositório mateus-max/Website-Management. O token ficará apenas nesta sessão.");if(!supplied||!supplied.trim()){notify("Publicação cancelada: falta o Token GitHub. O conteúdo continua no formulário.","error");return;}token=supplied.trim();sessionStorage.setItem("apsan_gh_token",token);}
  const data={};TYPES[tab].fields.forEach(k=>{const el=$("f_"+k);if(k==="published")data[k]=el.checked;else if(el)data[k]=el.value.trim();});
  if(editing&&editing._siteFile){
   if(!data.body){notify("O código HTML não pode ficar vazio.","error");return;}
@@ -1387,8 +1388,10 @@ $("profileLogout").onclick=()=>{const logout=document.getElementById("apsanLogou
 document.addEventListener("click",e=>{if(!e.target.closest("#adminProfile")&&!e.target.closest("#adminProfilePopover"))profilePopover.hidden=true;});
 
 $("refreshBtn").onclick=load;$("saveToken").onclick=()=>{const v=$("githubToken").value.trim();if(!v){notify("Cola o token GitHub no campo antes de continuar.","warn");return;}token=v;sessionStorage.setItem("apsan_gh_token",v);$("githubToken").value="";notify("Autorização de publicação disponível apenas nesta sessão do navegador.","ok");};
-$("clearToken").onclick=()=>{token="";sessionStorage.removeItem("apsan_gh_token");$("githubToken").value="";notify("Token removido desta sessão.","ok");};
-if(token)notify("Token de publicação carregado nesta sessão.","ok");
+$("clearToken").onclick=()=>{token="";sessionStorage.removeItem("apsan_gh_token");$("githubToken").value="";notify("Token do painel removido desta sessão.","ok");};
+$("saveSiteToken").onclick=()=>{const v=$("siteGithubToken").value.trim();if(!v){notify("Cola o token do repositório APSAN-LDA.","warn");return;}siteToken=v;sessionStorage.setItem("apsan_site_gh_token",v);$("siteGithubToken").value="";notify("Autorização do website oficial guardada apenas nesta sessão.","ok");};
+$("clearSiteToken").onclick=()=>{siteToken="";sessionStorage.removeItem("apsan_site_gh_token");$("siteGithubToken").value="";notify("Token do website oficial removido desta sessão.","ok");};
+if(token)notify("Token do painel carregado nesta sessão.","ok");
 load();
 </script>
 
