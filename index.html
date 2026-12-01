@@ -1192,7 +1192,7 @@ function openAdminMenu(){adminMenu.classList.add("open");adminBackdrop.classList
 function closeAdminMenu(){adminMenu.classList.remove("open");adminBackdrop.classList.remove("open");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");}
 function toggleAdminMenu(){const opening=!adminMenu.classList.contains("open");if(opening)openAdminMenu();else closeAdminMenu();if(menuToggle)menuToggle.setAttribute("aria-expanded",String(opening));}
 menuToggle.onclick=toggleAdminMenu;$("workspaceMenu").onclick=openAdminMenu;
-$("workspaceBack").onclick=()=>{tab=null;$("workspace").hidden=true;$("homeScreen").hidden=false;document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));};
+$("workspaceBack").onclick=()=>{tab=null;document.body.classList.remove("admin-section-open");$("workspace").hidden=true;$("homeScreen").hidden=false;$("view").innerHTML="";document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));closeAdminMenu();};
 const adminMenuClose=$("adminMenuClose");if(adminMenuClose)adminMenuClose.onclick=closeAdminMenu;if(adminBackdrop)adminBackdrop.onclick=closeAdminMenu;
 document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",closeAdminMenu));
 $("adminProfile").onclick=()=>{profilePopover.hidden=!profilePopover.hidden;};
@@ -1220,7 +1220,7 @@ onAuthStateChanged(auth,user=>{if(user&&user.email?.toLowerCase()===allowedEmail
 window.apsanFirebase={auth,db,ref,get,set,push,update,remove,onValue};
 </script>
 <script type="module" src="products-admin.js?v=5"></script>
-<script src="appointments-admin.js?v=8"></script>
+<script src="appointments-admin.js?v=9"></script>
 <script src="service-requests-admin.js?v=7"></script>
 <script src="posts-admin.js?v=2"></script>
 <script src="videos-admin.js?v=5"></script>
