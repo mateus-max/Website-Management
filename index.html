@@ -784,6 +784,29 @@ main.wrap.apsan-app{margin-top:0!important}
  #adminSideMenu.side.open{transform:translateX(0)!important}
  #adminMenuBackdrop{position:fixed!important;inset:0!important}
 }
+
+/* FIX DEFINITIVO — o drawer nunca permanece visível depois de selecionar uma secção.
+   O estado da classe .open é a única condição que mostra o menu no telemóvel. */
+@media(max-width:760px){
+ #adminSideMenu.side{
+  position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:min(345px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+  transform:translateX(-105%)!important;
+  border-radius:0 22px 22px 0!important;
+  z-index:120!important;
+ }
+ #adminSideMenu.side.open{transform:translateX(0)!important}
+ body.admin-section-open #adminSideMenu.side:not(.open){
+  left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:min(345px,88vw)!important;height:100dvh!important;
+  transform:translateX(-105%)!important;
+ }
+ body.admin-section-open #adminSideMenu.side.open{transform:translateX(0)!important}
+ #adminMenuBackdrop{z-index:119!important}
+ body.admin-section-open #adminMenuBackdrop:not(.open){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ #workspaceMenu{display:none!important}
+ #apsan-mobile-bottom-nav{display:none!important}
+}
 </style>
 
 <style id="apsan-editorial-form-refresh">
