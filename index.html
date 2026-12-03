@@ -847,11 +847,20 @@ main.wrap.apsan-app{margin-top:0!important}
 .top-icon{background:#eef5fc!important;color:#0a376e!important;border:1px solid #dce7f2!important}
 .top-icon.menu-trigger{background:#0a3974!important;color:#fff!important}
 .profile-popover{background:#fff;color:#17365d;border:1px solid #dce7f2;box-shadow:0 12px 35px #092b5b20}
-body.admin-section-open .side#adminSideMenu{left:0!important;right:auto!important;top:88px!important;bottom:0!important;width:270px!important;height:calc(100dvh - 88px)!important;transform:none!important;border-radius:0!important;box-shadow:8px 0 25px #082b5b18!important;z-index:100!important;padding:18px 14px!important}
-body.admin-section-open .side#adminSideMenu:not(.open){transform:none!important}
-body.admin-section-open .menu-backdrop{display:none!important}
-body.admin-section-open .workspace{margin-left:270px!important;width:calc(100% - 270px)!important;min-height:calc(100vh - 88px)!important;padding:26px clamp(18px,2.2vw,38px) 40px!important;background:linear-gradient(145deg,#f5f9ff 0%,#eaf2ff 100%)!important}
-body.admin-section-open .workspace-top{max-width:none!important;margin:0 auto 24px!important;justify-content:space-between}
+/* Em desktop, o menu permanece como navegação lateral. Em telemóveis,
+   a secção selecionada ocupa o ecrã e o drawer fecha por completo. */
+@media(min-width:761px){
+ body.admin-section-open .side#adminSideMenu{left:0!important;right:auto!important;top:88px!important;bottom:0!important;width:270px!important;height:calc(100dvh - 88px)!important;transform:none!important;border-radius:0!important;box-shadow:8px 0 25px #082b5b18!important;z-index:100!important;padding:18px 14px!important}
+ body.admin-section-open .side#adminSideMenu:not(.open){transform:none!important}
+ body.admin-section-open .menu-backdrop{display:none!important}
+ body.admin-section-open .workspace{margin-left:270px!important;width:calc(100% - 270px)!important;min-height:calc(100vh - 88px)!important;padding:26px clamp(18px,2.2vw,38px) 40px!important;background:linear-gradient(145deg,#f5f9ff 0%,#eaf2ff 100%)!important}
+ body.admin-section-open .workspace-top{max-width:none!important;margin:0 auto 24px!important;justify-content:space-between}
+}
+@media(max-width:760px){
+ body.admin-section-open .side#adminSideMenu:not(.open){transform:translateX(-105%)!important}
+ body.admin-section-open .workspace{margin-left:0!important;width:100%!important;min-height:calc(100vh - 68px)!important;padding:14px 12px 28px!important}
+ body.admin-section-open .menu-backdrop:not(.open){display:none!important}
+}
 .workspace-breadcrumb{display:flex;align-items:center;gap:12px;color:#6d8099;font-size:14px}
 .workspace-breadcrumb>span:first-child{font-size:20px;color:#092f68}
 .workspace-breadcrumb button{border:0;background:transparent;color:#22517f;font-weight:700;cursor:pointer;padding:5px}
