@@ -1183,6 +1183,14 @@ button,.btn,.navbtn,input,select,textarea{touch-action:manipulation}
  .aps-builder-layout{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(min-width:761px){#apsan-mobile-bottom-nav{display:none!important}}
+
+/* Mobile: ao entrar numa secção, ocultar a navegação global e deixar apenas o conteúdo escolhido.
+   O botão Início permanece disponível para regressar ao painel principal. */
+@media(max-width:760px){
+ body.admin-section-open>.top{display:none!important}
+ body.admin-section-open #workspaceMenu{display:none!important}
+ body.admin-section-open .workspace-top{top:0!important;padding-top:10px!important}
+}
 </style>
 </head>
 <body>
