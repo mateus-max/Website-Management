@@ -771,6 +771,19 @@ main.wrap.apsan-app{margin-top:0!important}
 #siteMediaPickerHost .site-media-item span{display:block;font-size:11px;margin-top:5px;overflow-wrap:anywhere}
 @media(max-width:650px){.site-visual-head{align-items:flex-start;flex-direction:column}.site-visual-head .btn{width:100%}.site-visual-toolbar .btn{flex:1 1 calc(50% - 8px);font-size:12px;padding:9px 7px}#siteVisualFrame{height:65vh;min-height:420px}}
 
+/* Navegação móvel única: um botão no cabeçalho e drawer lateral esquerdo. */
+@media(max-width:760px){
+ #apsan-mobile-bottom-nav{display:none!important}
+ #workspaceMenu{display:none!important}
+ #adminSideMenu.side{
+  left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:min(345px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+  border-radius:0 22px 22px 0!important;border-left:0!important;border-right:1px solid #ffffff25!important;
+  transform:translateX(-105%)!important;
+ }
+ #adminSideMenu.side.open{transform:translateX(0)!important}
+ #adminMenuBackdrop{position:fixed!important;inset:0!important}
+}
 </style>
 
 <style id="apsan-editorial-form-refresh">
@@ -1184,13 +1197,6 @@ button,.btn,.navbtn,input,select,textarea{touch-action:manipulation}
 }
 @media(min-width:761px){#apsan-mobile-bottom-nav{display:none!important}}
 
-/* Mobile: ao entrar numa secção, ocultar a navegação global e deixar apenas o conteúdo escolhido.
-   O botão Início permanece disponível para regressar ao painel principal. */
-@media(max-width:760px){
- body.admin-section-open>.top{display:none!important}
- body.admin-section-open #workspaceMenu{display:none!important}
- body.admin-section-open .workspace-top{top:0!important;padding-top:10px!important}
-}
 </style>
 </head>
 <body>
@@ -1293,13 +1299,6 @@ button,.btn,.navbtn,input,select,textarea{touch-action:manipulation}
    <footer class="dashboard-footer">APSAN, LDA <span>·</span> Gestão do Website Oficial</footer>
   </div>
  </section>
- <nav id="apsan-mobile-bottom-nav" aria-label="Atalhos principais">
-  <button type="button" data-mobile-tab="home" class="active"><span>⌂</span><small>Início</small></button>
-  <button type="button" data-mobile-tab="posts"><span>▤</span><small>Conteúdos</small></button>
-  <button type="button" data-mobile-tab="services"><span>▦</span><small>Serviços</small></button>
-  <button type="button" data-mobile-tab="appearance"><span>🎨</span><small>Temas</small></button>
-  <button type="button" data-mobile-tab="more"><span>•••</span><small>Mais</small></button>
- </nav>
  <div class="menu-backdrop" id="adminMenuBackdrop"></div>
  <aside class="side" id="adminSideMenu" aria-label="Menu de gestão">
   <div class="drawer-brand"><img src="/icons/apsan-icon.svg" alt="APSAN"><div><strong>APSAN Management</strong><small>Painel administrativo</small></div><button type="button" id="adminMenuClose" aria-label="Fechar menu">×</button></div>
@@ -1915,12 +1914,6 @@ function toggleAdminMenu(){const opening=!adminMenu.classList.contains("open");i
 menuToggle.onclick=toggleAdminMenu;$("workspaceMenu").onclick=openAdminMenu;
 $("adminMenuClose").onclick=closeAdminMenu;
 adminBackdrop.onclick=closeAdminMenu;
-document.querySelectorAll("#apsan-mobile-bottom-nav [data-mobile-tab]").forEach(button=>button.addEventListener("click",()=>{
- const destination=button.dataset.mobileTab;
- if(destination==="more"){openAdminMenu();return;}
- const target=document.querySelector('#adminSideMenu .navbtn[data-tab="'+destination+'"]');
- if(target)target.click();
-}));
 
 $("workspaceBack").onclick=()=>{tab=null;try{history.replaceState(null,"",location.pathname+location.search);sessionStorage.removeItem("apsan_management_active_tab");}catch(e){}document.body.classList.remove("admin-section-open");$("workspace").hidden=true;$("homeScreen").hidden=false;$("view").innerHTML="";document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));closeAdminMenu();};
 const adminMenuClose=$("adminMenuClose");if(adminMenuClose)adminMenuClose.onclick=closeAdminMenu;if(adminBackdrop)adminBackdrop.onclick=closeAdminMenu;
